@@ -26,7 +26,7 @@ export const profile = {
   contacts: {
     email: 'awadhishemliwa@gmail.com',
     phone: '+255 783 061 555',
-    website: 'https://www.awadhishemliwa.com',
+    website: 'https://awadhishemliwa.abrdns.com',
     github: 'https://github.com/Awadhi-Sadi-Shemliwa',
     instagram: 'https://www.instagram.com/its_awadhi123/',
     /** PesaLens' own channel — the product Awadhi builds and runs. */
