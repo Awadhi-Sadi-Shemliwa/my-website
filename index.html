@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/webp" href="/logo.webp" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#05070d" />
+    <!-- Stamp the theme class on <html> before first paint so a dark-theme
+         visitor never sees a flash of the light palette. Mirrors src/lib/theme.ts. -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('awadhi-theme');
+          var theme =
+            saved === 'light' || saved === 'dark'
+              ? saved
+              : window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light';
+          // /simulator and /game are night scenes, pinned dark (see
+          // useForceTheme). Decide it here too so a light-theme visitor landing
+          // on one directly never sees a white flash first.
+          if (location.pathname !== '/') theme = 'dark';
+          var root = document.documentElement;
+          root.classList.add(theme);
+          root.style.colorScheme = theme;
+          document
+            .querySelector('meta[name="theme-color"]')
+            .setAttribute('content', theme === 'dark' ? '#05070d' : '#f4f7fc');
+        } catch (e) {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
+    <meta name="description" content="Awadhi Shemliwa — Full-stack developer and certified junior data analyst in Dar es Salaam, Tanzania. React, Python, Django, FastAPI and AI, plus data cleaning, analysis and model training. Explore an interactive, game-like portfolio." />
+    <meta property="og:title" content="Awadhi Zone — Interactive Portfolio" />
+    <meta property="og:description" content="Full-stack developer &amp; data analyst in Dar es Salaam. Fly into the Awadhi Zone and explore websites, web apps, mobile builds and the data work behind them." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="https://fonts.cdnfonts.com/css/clash-display" />
+    <title>Awadhi Zone — Interactive Portfolio of Awadhi Shemliwa</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

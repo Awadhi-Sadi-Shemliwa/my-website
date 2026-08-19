@@ -1,0 +1,495 @@
+/**
+ * profile.ts — Single source of truth for everything shown in the experience.
+ */
+
+export const profile = {
+  name: 'Awadhi Shemliwa',
+  fullName: 'Awadhi Sadi Shemliwa',
+  role: 'Full-Stack Developer · Data Analyst',
+  tagline: 'I build the product — and read the data behind it.',
+  location: {
+    city: 'Dar es Salaam',
+    region: 'Coastal Tanzania',
+    country: 'Tanzania',
+    // Dar es Salaam coordinates (used to place the glowing marker on the globe)
+    lat: -6.7924,
+    lng: 39.2083,
+    airport: 'Julius Nyerere International Airport (DAR)',
+  },
+  /** Where Awadhi works today. */
+  current: {
+    company: 'Subcode Africa',
+    team: 'Binary Labs',
+    title: 'Frontend Developer',
+    focus: 'Shipping product UI by day, going deeper into data science by night.',
+  },
+  contacts: {
+    email: 'awadhishemliwa@gmail.com',
+    phone: '+255 783 061 555',
+    website: 'https://www.awadhishemliwa.com',
+    github: 'https://github.com/Awadhi-Sadi-Shemliwa',
+    instagram: 'https://www.instagram.com/its_awadhi123/',
+    /** PesaLens' own channel — the product Awadhi builds and runs. */
+    pesalensInstagram: 'https://www.instagram.com/pesalens/',
+  },
+  // Headline dashboard stats
+  stats: {
+    projects: 8,
+    repos: 24,
+    certifications: 1,
+    yearsExperience: 3,
+    clients: 5,
+    commits: '1.2k',
+  },
+} as const;
+
+/* ===== What Awadhi actually builds =====
+   Deliberately scoped — each line says what it is and where it stops. */
+export type Capability = {
+  id: string;
+  label: string;
+  icon: string;
+  blurb: string;
+  stack: string[];
+};
+
+export const capabilities: Capability[] = [
+  {
+    id: 'websites',
+    label: 'Static Websites',
+    icon: 'Globe',
+    blurb:
+      'Marketing sites, landing pages and brochure sites — fast, responsive, animated and built to convert.',
+    stack: ['HTML5', 'CSS3', 'React', 'Tailwind'],
+  },
+  {
+    id: 'webapps',
+    label: 'Web Apps',
+    icon: 'LayoutDashboard',
+    blurb:
+      'Dynamic products with real backends: auth, dashboards, CRUD, payments and APIs that hold up in production.',
+    stack: ['React', 'Django', 'FastAPI', 'PostgreSQL'],
+  },
+  {
+    id: 'mobile',
+    label: 'Mobile Applications',
+    icon: 'Smartphone',
+    blurb:
+      'Cross-platform apps in React Native or Flutter, with the Python API behind them built and deployed by the same hands.',
+    stack: ['React Native', 'Flutter', 'Django REST', 'FastAPI'],
+  },
+  {
+    id: 'data',
+    label: 'Data Cleaning & Analysis',
+    icon: 'Table2',
+    blurb:
+      'Messy exports turned into trustworthy datasets — deduplication, type coercion, missing values, then EDA and clear visualisation.',
+    stack: ['pandas', 'NumPy', 'SQL', 'matplotlib', 'seaborn'],
+  },
+  {
+    id: 'ml',
+    label: 'Model Training',
+    icon: 'Brain',
+    blurb:
+      'Train/test splits, baseline models and honest evaluation. Small-scale for now — classic ML, not deep learning research.',
+    stack: ['scikit-learn', 'pandas', 'Jupyter'],
+  },
+  {
+    id: 'ai',
+    label: 'AI Integration',
+    icon: 'Sparkles',
+    blurb:
+      'LLMs wired into real products — retrieval, structured extraction and assistants that sit inside the app rather than beside it.',
+    stack: ['LLM APIs', 'Python', 'FastAPI'],
+  },
+];
+
+/* ===== Where he's worked ===== */
+export type Role = {
+  company: string;
+  title: string;
+  period: string;
+  detail: string;
+  current?: boolean;
+};
+
+export const experience: Role[] = [
+  {
+    company: 'Subcode Africa — Binary Labs',
+    title: 'Frontend Developer',
+    period: 'Present',
+    detail:
+      'Building product interfaces inside Binary Labs, Subcode Africa\'s engineering arm — React front-ends against Python services, with a growing hand in the data work behind them.',
+    current: true,
+  },
+  {
+    company: 'PesaLens',
+    title: 'Founder · Full-Stack & Data',
+    period: '2025 — present',
+    detail:
+      'Designed, built and shipped a financial-intelligence product end to end: the parsing and cleaning pipeline, the analysis layer, the API and the interface.',
+  },
+  {
+    company: 'Freelance · Dar es Salaam',
+    title: 'Full-Stack Developer',
+    period: '2023 — present',
+    detail:
+      'Websites and web apps for Tanzanian companies and communities — SHEHITA, SHEDA GS, Python Tanzania, PyCon, PyData and Django Girls.',
+  },
+];
+
+export type Skill = {
+  name: string;
+  level: number;
+  group: 'Frontend' | 'Backend' | 'Data' | 'Design' | 'Tools';
+};
+
+export const skills: Skill[] = [
+  { name: 'React + Vite', level: 92, group: 'Frontend' },
+  { name: 'JavaScript / TS', level: 88, group: 'Frontend' },
+  { name: 'HTML5 & CSS3', level: 95, group: 'Frontend' },
+  { name: 'Tailwind CSS', level: 90, group: 'Frontend' },
+  { name: 'Framer Motion / GSAP', level: 80, group: 'Frontend' },
+  { name: 'Python', level: 86, group: 'Backend' },
+  { name: 'Django', level: 82, group: 'Backend' },
+  { name: 'FastAPI', level: 78, group: 'Backend' },
+  { name: 'REST API design', level: 80, group: 'Backend' },
+  { name: 'SQL / PostgreSQL', level: 72, group: 'Backend' },
+  { name: 'pandas & NumPy', level: 82, group: 'Data' },
+  { name: 'Data cleaning', level: 85, group: 'Data' },
+  { name: 'Visualization', level: 78, group: 'Data' },
+  { name: 'scikit-learn (train/test)', level: 65, group: 'Data' },
+  { name: 'AI / LLM integration', level: 75, group: 'Data' },
+  { name: 'Figma / UI', level: 78, group: 'Design' },
+  { name: 'Git & GitHub', level: 85, group: 'Tools' },
+];
+
+export type Project = {
+  id: string;
+  title: string;
+  blurb: string;
+  url: string;
+  tags: string[];
+  accent: string;
+  year: string;
+  /** Real captured screenshot living in /public/projects */
+  shot: string;
+  /** Optional one-word category shown above the title */
+  category?: string;
+  /**
+   * Whether the live site can be shown in an iframe. Most of these send
+   * `X-Frame-Options: DENY`, so only the two that don't get a live preview —
+   * the rest fall back to the screenshot plus an "Open site" link.
+   */
+  embeddable: boolean;
+  /** Optional extra channel for the project (currently PesaLens' Instagram). */
+  instagram?: string;
+};
+
+export const projects: Project[] = [
+  {
+    id: 'pesalens',
+    title: 'PesaLens',
+    blurb:
+      'The clearest example of what Awadhi does: a financial-intelligence platform that ingests raw CRDB, NMB, NBC, M-Pesa and Airtel statements, cleans and categorises every transaction, then explains the result in plain language. Data pipeline, analysis layer, API and interface — all his.',
+    url: 'https://pesalens.com',
+    tags: ['React', 'Python', 'Data Pipeline', 'Fintech', 'AI'],
+    accent: '#1eb53a',
+    year: '2025',
+    shot: '/projects/pesalens.webp',
+    category: 'Flagship · Data × Full-Stack',
+    embeddable: false,
+    instagram: 'https://www.instagram.com/pesalens/',
+  },
+  {
+    id: 'shehita',
+    title: 'SHEHITA (T) Ltd',
+    blurb:
+      'Corporate site for a Tanzanian scheme-administration and compliance firm — responsive, conversion-focused and tailored to the client brief.',
+    url: 'https://shehita.co.tz',
+    tags: ['Corporate', 'Responsive', 'Brand'],
+    accent: '#00a3dd',
+    year: '2024',
+    shot: '/projects/shehita.webp',
+    category: 'Corporate Site',
+    embeddable: true,
+  },
+  {
+    id: 'shehita-system',
+    title: 'SHEHITA System',
+    blurb:
+      'The internal management system running SHEHITA operations behind the scenes — authentication, records and day-to-day workflows. Login-gated, so the preview shows the front door.',
+    url: 'https://system.shehita.co.tz',
+    tags: ['Web App', 'Auth', 'CRUD'],
+    accent: '#46e6ff',
+    year: '2024',
+    shot: '/projects/shehita-system.webp',
+    category: 'Web Application',
+    embeddable: false,
+  },
+  {
+    id: 'shedags',
+    title: 'SHEDA GS',
+    blurb:
+      'Company site for SHEDA General Supplies — treated utility poles built to TANESCO and REA standards, presented with a modern layout and traffic analytics.',
+    url: 'https://shedags.co.tz',
+    tags: ['Corporate', 'Analytics'],
+    accent: '#fcd116',
+    year: '2024',
+    shot: '/projects/shedags.webp',
+    category: 'Corporate Site',
+    embeddable: true,
+  },
+  {
+    id: 'pythontz',
+    title: 'Python Tanzania',
+    blurb:
+      'The home of the national Python community — the org that brought DjangoCon Africa to the continent twice, with its events, chapters and history in one place.',
+    url: 'https://python.tz',
+    tags: ['Django', 'Community', 'Events'],
+    accent: '#1eb53a',
+    year: '2025',
+    shot: '/projects/pythontz.webp',
+    category: 'Community',
+    embeddable: false,
+  },
+  {
+    id: 'pycontz',
+    title: 'PyCon Tanzania',
+    blurb:
+      'Conference site for the national Python gathering — schedule, speakers and ticketing for the sixth edition in Dar es Salaam.',
+    url: 'https://pycon.tz',
+    tags: ['Django', 'Conference', 'Ticketing'],
+    accent: '#00a3dd',
+    year: '2025',
+    shot: '/projects/pycontz.webp',
+    category: 'Conference',
+    embeddable: false,
+  },
+  {
+    id: 'pydatatz',
+    title: 'PyData Tanzania',
+    blurb:
+      'The data-science track finding its own home — tutorials, talks and sprints across data, ML and the wider Python ecosystem. The project closest to where Awadhi is heading.',
+    url: 'https://pydata.tz',
+    tags: ['Django', 'Data Science', 'Community'],
+    accent: '#f0762b',
+    year: '2026',
+    shot: '/projects/pydatatz.webp',
+    category: 'Data Community',
+    embeddable: false,
+  },
+  {
+    id: 'djangogirls',
+    title: 'Django Girls TZ',
+    blurb:
+      'A bright, welcoming site for the free workshops that take women from zero to a deployed Django app, with a mentor beside them the whole way.',
+    url: 'https://djangogirls.tz',
+    tags: ['Django', 'Community', 'Education'],
+    accent: '#ff7a45',
+    year: '2025',
+    shot: '/projects/djangogirls.webp',
+    category: 'Community',
+    embeddable: false,
+  },
+];
+
+/* ===== Tech stack (rendered as a premium logo grid) =====
+   `icon` is a simple-icons slug served from cdn.simpleicons.org. */
+export type Tech = { name: string; icon: string; color: string };
+export type TechGroup = { label: string; items: Tech[] };
+
+export const techStack: TechGroup[] = [
+  {
+    label: 'Frontend',
+    items: [
+      { name: 'React', icon: 'react', color: '61DAFB' },
+      { name: 'TypeScript', icon: 'typescript', color: '3178C6' },
+      { name: 'JavaScript', icon: 'javascript', color: 'F7DF1E' },
+      { name: 'HTML5', icon: 'html5', color: 'E34F26' },
+      { name: 'CSS3', icon: 'css', color: '663399' },
+      { name: 'Tailwind CSS', icon: 'tailwindcss', color: '06B6D4' },
+    ],
+  },
+  {
+    label: 'Python & Backend',
+    items: [
+      { name: 'Python', icon: 'python', color: '3776AB' },
+      { name: 'Django', icon: 'django', color: '092E20' },
+      { name: 'FastAPI', icon: 'fastapi', color: '009688' },
+      { name: 'PostgreSQL', icon: 'postgresql', color: '4169E1' },
+      { name: 'Node.js', icon: 'nodedotjs', color: '5FA04E' },
+    ],
+  },
+  {
+    label: 'Data & AI',
+    items: [
+      { name: 'pandas', icon: 'pandas', color: '150458' },
+      { name: 'NumPy', icon: 'numpy', color: '013243' },
+      { name: 'scikit-learn', icon: 'scikitlearn', color: 'F7931E' },
+      { name: 'Jupyter', icon: 'jupyter', color: 'F37626' },
+      { name: 'Plotly', icon: 'plotly', color: '3F4F75' },
+      { name: 'Claude', icon: 'anthropic', color: 'D97757' },
+    ],
+  },
+  {
+    label: 'Mobile & Tools',
+    items: [
+      { name: 'React Native', icon: 'react', color: '61DAFB' },
+      { name: 'Flutter', icon: 'flutter', color: '02569B' },
+      { name: 'Vite', icon: 'vite', color: '646CFF' },
+      { name: 'Git', icon: 'git', color: 'F05032' },
+      { name: 'GitHub', icon: 'github', color: 'FFFFFF' },
+      { name: 'Figma', icon: 'figma', color: 'F24E1E' },
+    ],
+  },
+];
+
+/* ===== Clients & communities I've built for ===== */
+export type Client = {
+  name: string;
+  kind: string;
+  url: string;
+  /** Two-letter monogram fallback shown in a flag-tinted tile */
+  monogram: string;
+  accent: string;
+};
+
+export const clients: Client[] = [
+  { name: 'SHEHITA (T) Ltd', kind: 'Corporate services', url: 'https://shehita.co.tz', monogram: 'SH', accent: '#00a3dd' },
+  { name: 'SHEDA GS', kind: 'General supply', url: 'https://shedags.co.tz', monogram: 'SG', accent: '#fcd116' },
+  { name: 'PesaLens', kind: 'Fintech · Data', url: 'https://pesalens.com', monogram: 'PL', accent: '#1eb53a' },
+  { name: 'Python Tanzania', kind: 'Tech community', url: 'https://python.tz', monogram: 'Py', accent: '#1eb53a' },
+  { name: 'PyCon Tanzania', kind: 'Conference', url: 'https://pycon.tz', monogram: 'PC', accent: '#00a3dd' },
+  { name: 'PyData Tanzania', kind: 'Data community', url: 'https://pydata.tz', monogram: 'PD', accent: '#f0762b' },
+  { name: 'Django Girls TZ', kind: 'Non-profit', url: 'https://djangogirls.tz', monogram: 'DG', accent: '#ff7a45' },
+];
+
+export type Achievement = { title: string; detail: string; year: string };
+
+export const achievements: Achievement[] = [
+  { title: 'Certified Junior Data Analyst', detail: 'DataCamp certification — cleaning, exploratory analysis and visualization.', year: '2025' },
+  { title: 'Frontend Developer at Subcode Africa', detail: 'Building product UI inside Binary Labs, Subcode Africa\'s engineering arm.', year: 'Present' },
+  { title: 'Shipped PesaLens', detail: 'A full data pipeline and product — statements in, financial clarity out.', year: '2025' },
+  { title: 'Shipped 8 live sites', detail: 'Real clients and national tech communities across Tanzania.', year: '2025' },
+  { title: 'Division I — Advanced Level', detail: 'PCM at Shamsiye Sec. & High School (1.7 points).', year: '2022' },
+  { title: 'Division I — Ordinary Level', detail: 'Strong 1.10 points performance.', year: '2019' },
+];
+
+export const education = [
+  {
+    school: 'University of Dar es Salaam',
+    degree: 'BSc Computer Science',
+    period: '2023 — present',
+    note: 'GPA 3.1 → 3.5',
+  },
+  {
+    school: 'Shamsiye Sec. & High School',
+    degree: 'A-Level — PCM (Physics, Chemistry, Math)',
+    period: '2020 — 2022',
+    note: 'Division I · 1.7 points',
+  },
+  {
+    school: 'Shamsiye Sec. & High School',
+    degree: 'O-Level',
+    period: '2016 — 2019',
+    note: 'Division I · 1.10 points',
+  },
+];
+
+export const certifications = [
+  {
+    title: 'Junior Data Analyst — Certified',
+    issuer: 'DataCamp',
+    year: '2025',
+    detail: 'Data cleaning, exploratory analysis, train/test workflows and visualization.',
+    featured: true,
+  },
+];
+
+export type Passion = {
+  id: string;
+  label: string;
+  emoji: string;
+  blurb: string;
+  link?: { label: string; url: string };
+};
+
+export const passions: Passion[] = [
+  {
+    id: 'pesalens',
+    label: 'PesaLens',
+    emoji: '📊',
+    blurb:
+      'Where the two halves meet. Awadhi cleans and models the transaction data, then builds the product that shows people what it means — and runs the channel that puts it in front of Tanzania.',
+    link: { label: '@pesalens on Instagram', url: 'https://www.instagram.com/pesalens/' },
+  },
+  {
+    id: 'datascience',
+    label: 'Data Science',
+    emoji: '🧮',
+    blurb:
+      'The direction he is actively pulling toward — cleaning real datasets, running train/test splits and turning the output into visuals people can actually read.',
+  },
+  {
+    id: 'instagram',
+    label: 'Instagram',
+    emoji: '📸',
+    blurb: 'The personal feed — life in Dar es Salaam, football, and what he is building this week.',
+    link: { label: '@its_awadhi123', url: 'https://www.instagram.com/its_awadhi123/' },
+  },
+  {
+    id: 'football',
+    label: 'Football / FC',
+    emoji: '⚽',
+    blurb: 'Die-hard football fan. The beautiful game shapes how I think about teamwork, tempo and the long game.',
+  },
+  {
+    id: 'gaming',
+    label: 'EA FC / FIFA',
+    emoji: '🎮',
+    blurb: 'Gamer since FIFA 13, competitive on FIFA 23 Ultimate Team online. Reflexes, strategy and a lot of late nights.',
+  },
+  {
+    id: 'design',
+    label: 'Design',
+    emoji: '🎨',
+    blurb: 'Passionate about UI/UX, motion and brand. I sweat the pixels so the product feels alive.',
+  },
+];
+
+export type Service = {
+  tier: string;
+  price: string;
+  unit: string;
+  features: string[];
+  featured?: boolean;
+};
+
+export const services: Service[] = [
+  {
+    tier: 'Landing Page',
+    price: '$250',
+    unit: 'starting',
+    features: ['Single-page responsive site', 'Animations & polish', 'Contact form', '1 week delivery'],
+  },
+  {
+    tier: 'Web App',
+    price: '$600',
+    unit: 'starting',
+    features: ['React front-end', 'Django or FastAPI backend', 'Auth, dashboards & APIs', 'Deployment included'],
+    featured: true,
+  },
+  {
+    tier: 'Data & Analytics',
+    price: '$300',
+    unit: 'starting',
+    features: ['Data cleaning & wrangling', 'Exploratory analysis', 'Charts & dashboards', 'Baseline model + evaluation'],
+  },
+  {
+    tier: 'Mobile App',
+    price: 'Custom',
+    unit: 'quote',
+    features: ['React Native or Flutter', 'Python API behind it', 'Store-ready builds', 'Ongoing support'],
+  },
+];

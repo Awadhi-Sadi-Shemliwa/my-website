@@ -1,0 +1,385 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===========================================================================
+   THEME TOKENS
+   `:root` carries the LIGHT palette; `.dark` overrides it. Tailwind is set to
+   darkMode: ['class'], and an inline script in index.html stamps the right
+   class on <html> before first paint (see src/lib/theme.ts).
+   Tanzanian flag palette: green #1eb53a · yellow #fcd116 · blue #00a3dd · black
+   =========================================================================== */
+:root {
+  color-scheme: light;
+
+  --background: 214 44% 97%;
+  --foreground: 222 47% 11%;
+  --card: 0 0% 100%;
+  --card-foreground: 222 47% 11%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 222 47% 11%;
+  --primary: 131 72% 31%; /* TZ green, darkened for contrast on white */
+  --primary-foreground: 0 0% 100%;
+  --secondary: 216 30% 93%;
+  --secondary-foreground: 222 47% 14%;
+  --muted: 216 28% 93%;
+  --muted-foreground: 220 14% 38%;
+  --accent: 196 100% 30%; /* TZ blue, darkened for contrast on white */
+  --accent-foreground: 0 0% 100%;
+  --destructive: 0 72% 45%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 218 24% 87%;
+  --input: 218 24% 87%;
+  --ring: 43 92% 42%; /* TZ yellow, darkened so focus rings are visible */
+  --radius: 0.85rem;
+
+  /* flag accents, deepened so they read as text/icons on a pale ground */
+  --tz-green-rgb: 21 128 45;
+  --tz-yellow-rgb: 161 118 0;
+  --tz-blue-rgb: 0 105 140;
+  --glow-rgb: 0 118 158;
+  /* same, as hexes, for inline styles */
+  --tz-green: #15802d;
+  --tz-yellow: #a17600;
+  --tz-blue: #00698c;
+
+  /* the giant hero name — deeper shades so they hold up on a light ground */
+  --name-green: #12842a;
+  --name-blue: #00719b;
+
+  /* --- themed surfaces consumed by the component classes below --- */
+  --glass-bg: 255 255 255 / 0.72;
+  --glass-border: 30 45 80 / 0.12;
+  --glass-inset: 255 255 255 / 0.9;
+  --glass-shadow: 20 32 60 / 0.14;
+  --glass-strong-bg: 255 255 255 / 0.9;
+  --glass-strong-border: 30 45 80 / 0.14;
+
+  --hairline: 30 45 80 / 0.12;
+
+  --bento-from: 255 255 255 / 0.88;
+  --bento-to: 244 247 252 / 0.8;
+  --bento-border: 30 45 80 / 0.11;
+  --bento-wash: 0 163 221 / 0.07;
+  --bento-inset: 255 255 255 / 0.9;
+  --bento-shadow: 20 32 60 / 0.12;
+
+  --chip-bg: 0 123 168 / 0.09;
+  --chip-border: 0 123 168 / 0.24;
+  --chip-fg: #0b5c7d;
+
+  --glow-shadow: 0 123 168 / 0.22;
+  --grid-line: 30 60 120 / 0.06;
+  --scan-line: 30 45 80 / 0.03;
+  --vignette-stop: 20 32 60 / 0.10;
+  --scroll-thumb: 30 60 120 / 0.28;
+  --selection: 0 163 221 / 0.22;
+
+  --aurora-1: 30 181 58 / 0.16;
+  --aurora-2: 0 163 221 / 0.15;
+  --aurora-3: 46 197 255 / 0.12;
+  --aurora-4: 252 209 22 / 0.10;
+
+  --shimmer-from: #0b7fa8;
+  --shimmer-mid: #12842a;
+
+  --watermark-opacity: 0.022;
+  --watermark-logo-opacity: 0.05;
+
+  /* the logo mark is near-white artwork — flip it dark on a pale ground */
+  --logo-filter: invert(1) brightness(0.28);
+}
+
+.dark {
+  color-scheme: dark;
+
+  --background: 222 47% 4%;
+  --foreground: 225 60% 96%;
+  --card: 222 44% 7%;
+  --card-foreground: 225 60% 96%;
+  --popover: 222 44% 7%;
+  --popover-foreground: 225 60% 96%;
+  --primary: 131 72% 41%; /* TZ green */
+  --primary-foreground: 0 0% 100%;
+  --secondary: 220 30% 12%;
+  --secondary-foreground: 225 60% 96%;
+  --muted: 220 28% 14%;
+  --muted-foreground: 220 16% 64%;
+  --accent: 196 100% 43%; /* TZ blue */
+  --accent-foreground: 0 0% 100%;
+  --destructive: 0 72% 51%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 220 32% 18%;
+  --input: 220 30% 16%;
+  --ring: 49 95% 54%; /* TZ yellow */
+  --radius: 0.85rem;
+
+  --tz-green-rgb: 30 181 58;
+  --tz-yellow-rgb: 252 209 22;
+  --tz-blue-rgb: 0 163 221;
+  --glow-rgb: 46 197 255;
+  --tz-green: #1eb53a;
+  --tz-yellow: #fcd116;
+  --tz-blue: #00a3dd;
+
+  --name-green: #1eb53a;
+  --name-blue: #00a3dd;
+
+  --glass-bg: 12 18 32 / 0.55;
+  --glass-border: 120 170 255 / 0.14;
+  --glass-inset: 255 255 255 / 0.06;
+  --glass-shadow: 0 0 0 / 0.8;
+  --glass-strong-bg: 8 12 24 / 0.78;
+  --glass-strong-border: 120 170 255 / 0.18;
+
+  --hairline: 140 180 255 / 0.12;
+
+  --bento-from: 16 24 44 / 0.7;
+  --bento-to: 8 12 24 / 0.6;
+  --bento-border: 140 180 255 / 0.12;
+  --bento-wash: 0 163 221 / 0.08;
+  --bento-inset: 255 255 255 / 0.05;
+  --bento-shadow: 0 0 0 / 0.8;
+
+  --chip-bg: 46 197 255 / 0.08;
+  --chip-border: 46 197 255 / 0.24;
+  --chip-fg: #bfeaff;
+
+  --glow-shadow: 46 197 255 / 0.55;
+  --grid-line: 120 170 255 / 0.05;
+  --scan-line: 255 255 255 / 0.025;
+  --vignette-stop: 0 0 0 / 0.75;
+  --scroll-thumb: 70 230 255 / 0.35;
+  --selection: 70 230 255 / 0.3;
+
+  --aurora-1: 30 181 58 / 0.42;
+  --aurora-2: 0 163 221 / 0.40;
+  --aurora-3: 46 197 255 / 0.32;
+  --aurora-4: 252 209 22 / 0.16;
+
+  --shimmer-from: #6fe9ff;
+  --shimmer-mid: #ffffff;
+
+  --watermark-opacity: 0.05;
+  --watermark-logo-opacity: 0.045;
+
+  --logo-filter: brightness(1); /* no-op: keeps it composable in filter lists */
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  height: 100%;
+  height: 100dvh; /* keeps mobile browsers' collapsing URL bar from clipping */
+  width: 100%;
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-family: 'Space Grotesk', Inter, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+#root {
+  position: relative;
+}
+
+::selection {
+  background: rgb(var(--selection));
+}
+
+/* Thin custom scrollbar for panels */
+.scroll-thin::-webkit-scrollbar {
+  width: 6px;
+}
+.scroll-thin::-webkit-scrollbar-thumb {
+  background: rgb(var(--scroll-thumb));
+  border-radius: 999px;
+}
+/* Firefox has no ::-webkit-scrollbar; give it the same thin treatment */
+.scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(var(--scroll-thumb)) transparent;
+}
+.scroll-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@layer components {
+  /* Glassmorphism panels */
+  .glass {
+    background: rgb(var(--glass-bg));
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgb(var(--glass-border));
+    box-shadow: inset 0 1px 0 rgb(var(--glass-inset)),
+      0 20px 60px -20px rgb(var(--glass-shadow));
+  }
+
+  .glass-strong {
+    background: rgb(var(--glass-strong-bg));
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    border: 1px solid rgb(var(--glass-strong-border));
+  }
+
+  .hairline {
+    border: 1px solid rgb(var(--hairline));
+  }
+
+  .text-glow {
+    text-shadow: 0 0 24px rgb(var(--glow-shadow));
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-medium tracking-wide;
+    background: rgb(var(--chip-bg));
+    border: 1px solid rgb(var(--chip-border));
+    color: var(--chip-fg);
+  }
+
+  /* Bento tile — the workhorse card for both worlds */
+  .bento {
+    @apply relative overflow-hidden rounded-3xl border p-5 sm:p-6;
+    border-color: rgb(var(--bento-border));
+    background: linear-gradient(160deg, rgb(var(--bento-from)), rgb(var(--bento-to)));
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: inset 0 1px 0 rgb(var(--bento-inset)),
+      0 24px 60px -28px rgb(var(--bento-shadow));
+  }
+  .bento::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(120% 80% at 0% 0%, rgb(var(--bento-wash)), transparent 55%);
+  }
+}
+
+/* The Tanzanian flag diagonal — a reusable brand accent stripe */
+.tz-flag-stripe {
+  background: linear-gradient(
+    115deg,
+    #1eb53a 0%,
+    #1eb53a 40%,
+    #fcd116 40%,
+    #fcd116 44%,
+    #000000 44%,
+    #000000 56%,
+    #fcd116 56%,
+    #fcd116 60%,
+    #00a3dd 60%,
+    #00a3dd 100%
+  );
+}
+.tz-flag-bar {
+  background: linear-gradient(90deg, #1eb53a, #fcd116 35%, #00a3dd 70%, #1eb53a);
+}
+
+/* Aurora / nebula gradient in Tanzanian-flag tones (vivid, clearly visible) */
+.aurora {
+  background:
+    radial-gradient(55% 48% at 16% 8%, rgb(var(--aurora-1)), transparent 60%),
+    radial-gradient(52% 46% at 88% 16%, rgb(var(--aurora-2)), transparent 60%),
+    radial-gradient(60% 55% at 50% 108%, rgb(var(--aurora-3)), transparent 60%),
+    radial-gradient(42% 42% at 72% 78%, rgb(var(--aurora-4)), transparent 60%);
+}
+
+/* Faint engineering grid */
+.grid-bg {
+  background-image: linear-gradient(rgb(var(--grid-line)) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--grid-line)) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+/* CRT scanlines overlay */
+.scanlines::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgb(var(--scan-line)) 0px,
+    rgb(var(--scan-line)) 1px,
+    transparent 2px,
+    transparent 4px
+  );
+  mix-blend-mode: overlay;
+}
+
+/* Vignette */
+.vignette::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    120% 120% at 50% 45%,
+    transparent 55%,
+    rgb(var(--vignette-stop)) 100%
+  );
+}
+
+.shimmer-text {
+  background: linear-gradient(
+    90deg,
+    var(--shimmer-from) 0%,
+    var(--shimmer-mid) 25%,
+    var(--shimmer-from) 50%,
+    var(--shimmer-mid) 75%,
+    var(--shimmer-from) 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 4s linear infinite;
+}
+
+@keyframes shimmer {
+  to {
+    background-position: 200% center;
+  }
+}
+
+/* Road dashes for the game world */
+.road-dashes {
+  background-image: repeating-linear-gradient(
+    90deg,
+    #fcd116 0,
+    #fcd116 42px,
+    transparent 42px,
+    transparent 84px
+  );
+}
+
+/* The white logo mark, tinted for whichever ground it sits on */
+.logo-mark {
+  filter: var(--logo-filter);
+}
+
+/* Pixel-crisp images for game sprites */
+.pixelated {
+  image-rendering: pixelated;
+}
+
+/* Hide native cursor inside the game stage (we draw our own) */
+.no-cursor {
+  cursor: none;
+}
+
+/* Reduced motion respect */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
