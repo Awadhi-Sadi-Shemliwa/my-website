@@ -2,7 +2,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { motion, type Variants } from 'framer-motion';
 import type { LucideIcon } from 'lucide-react';
-import { ArrowUpRight, Github, Globe, Instagram, MapPin } from 'lucide-react';
+import { ArrowUpRight, Github, Instagram, MapPin } from 'lucide-react';
 import { profile } from '../../data/profile';
 import { useRepoCount } from '../../lib/github';
 
@@ -30,7 +30,6 @@ const socialLinks: SocialLink[] = [
   { label: 'GitHub', handle: 'Awadhi-Sadi-Shemliwa', href: profile.contacts.github, icon: Github },
   { label: 'Instagram', handle: '@its_awadhi123', href: profile.contacts.instagram, icon: Instagram },
   { label: 'PesaLens', handle: '@pesalens', href: profile.contacts.pesalensInstagram, icon: Instagram },
-  { label: 'Website', handle: 'awadhishemliwa.abrdns.com', href: profile.contacts.website, icon: Globe },
 ];
 
 // Theme-aware flag tones — these are rendered as *text*, so they follow the

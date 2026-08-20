@@ -26,6 +26,14 @@ export const profile = {
   contacts: {
     email: 'awadhishemliwa@gmail.com',
     phone: '+255 783 061 555',
+    /**
+     * The site's own origin — NOT a contact link to display (linking the site
+     * to itself is pointless, which is why it is no longer in the contact
+     * lists). Keep it: src/lib/seo.ts derives SITE_URL from it, and every
+     * canonical, og:url, sitemap entry, robots.txt Sitemap line and JSON-LD
+     * @id is built on that, as is the CV header. Change the domain here and
+     * all of them follow.
+     */
     website: 'https://awadhishemliwa.abrdns.com',
     github: 'https://github.com/Awadhi-Sadi-Shemliwa',
     instagram: 'https://www.instagram.com/its_awadhi123/',
