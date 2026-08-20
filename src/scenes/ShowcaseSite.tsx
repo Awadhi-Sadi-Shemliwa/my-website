@@ -431,7 +431,7 @@ export default function ShowcaseSite() {
         {/* ===== WHAT I BUILD ===== */}
         <AuroraSection id="capabilities">
           <SectionHead index="02" kicker="What I build" title="Websites, apps — and the data underneath." />
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {capabilities.map((c, i) => {
               const Icon = CAPABILITY_ICONS[c.icon] ?? Globe2;
               return (
@@ -460,7 +460,7 @@ export default function ShowcaseSite() {
         {/* ===== EXPERIENCE ===== */}
         <AuroraSection id="experience">
           <SectionHead index="03" kicker="Where I work" title="Currently at Subcode Africa." />
-          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
             {experience.map((r, i) => (
               <Reveal key={r.company} delay={i * 0.06}>
                 <div
@@ -491,7 +491,7 @@ export default function ShowcaseSite() {
         {/* ===== SNAPSHOT (bento) ===== */}
         <AuroraSection id="snapshot">
           <SectionHead index="04" kicker="At a glance" title="The snapshot." />
-          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
             {/* the four lenses of analysis — the numbers themselves live once,
                 up in "The full picture" */}
             <Reveal className="lg:col-span-4">
@@ -504,7 +504,7 @@ export default function ShowcaseSite() {
                     what → why → what may happen → what to do
                   </div>
                 </div>
-                <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
                   {analysisLenses.map((lens, i) => (
                     <div
                       key={lens.id}
@@ -603,7 +603,7 @@ export default function ShowcaseSite() {
         {/* ===== TECH STACK (logo grid) ===== */}
         <AuroraSection id="stack">
           <SectionHead index="05" kicker="My toolkit" title="The stack I build with." />
-          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
             {techStack.map((group, gi) => (
               <Reveal key={group.label} delay={gi * 0.08}>
                 <div className="bento h-full">
@@ -627,7 +627,7 @@ export default function ShowcaseSite() {
         {/* ===== WORK (screenshot-led project cards) ===== */}
         <AuroraSection id="work">
           <SectionHead index="06" kicker="Selected work" title="Projects shipped live." />
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {projects.map((p, i) => (
               <Reveal key={p.id} delay={(i % 4) * 0.06}>
                 <ProjectCard project={p} />
@@ -670,7 +670,7 @@ export default function ShowcaseSite() {
         {/* ===== LIFE (bento) ===== */}
         <AuroraSection id="life">
           <SectionHead index="08" kicker="Beyond the code" title="The things I love." />
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {passions.map((p, i) => (
               <Reveal key={p.id} delay={(i % 3) * 0.07}>
                 <div className="bento group h-full transition hover:-translate-y-1.5">
@@ -692,7 +692,7 @@ export default function ShowcaseSite() {
         {/* ===== PATH (achievements + education + certs) ===== */}
         <AuroraSection>
           <SectionHead index="09" kicker="The journey" title="Achievements & education." />
-          <div className="grid gap-4 lg:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
             <Reveal>
               <div className="bento h-full">
                 <h3 className="mb-5 flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-muted-foreground/70">
@@ -738,7 +738,7 @@ export default function ShowcaseSite() {
                 <h3 className="mb-4 mt-7 flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-muted-foreground/70">
                   <BadgeCheck size={14} className="text-tz-blue" /> Certifications
                 </h3>
-                <div className="grid gap-2.5 sm:grid-cols-2">
+                <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                   {certifications.map((c) => {
                     const body = (
                       <>
@@ -783,7 +783,7 @@ export default function ShowcaseSite() {
         {/* ===== HIRE / PRICING (bento) ===== */}
         <AuroraSection id="hire">
           <SectionHead index="10" kicker="Work with me" title="Plans & pricing." />
-          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
             {services.map((s, i) => (
               <Reveal key={s.tier} delay={i * 0.08}>
                 <div

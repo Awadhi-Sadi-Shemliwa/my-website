@@ -65,7 +65,10 @@ export function ProfileGlassCard({ onCta }: { onCta?: () => void }) {
     <motion.div
       initial={{ opacity: 0, y: 40 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.25 }}
+      // 'some' rather than a fraction: at 360px wide this card is ~2500px tall,
+      // so on a short viewport 25% of it is never on screen at once and the
+      // reveal would never fire — leaving the whole section invisible.
+      viewport={{ once: true, amount: 'some' }}
       transition={{ duration: 0.6, ease: 'easeOut' }}
       className="relative overflow-hidden rounded-3xl border border-border/50 bg-background/45 p-8 backdrop-blur-2xl md:p-12"
     >
@@ -73,7 +76,7 @@ export function ProfileGlassCard({ onCta }: { onCta?: () => void }) {
       {/* flag stripe */}
       <div className="tz-flag-bar absolute inset-x-0 top-0 h-1 opacity-70" />
 
-      <div className="relative grid gap-12 lg:grid-cols-2">
+      <div className="relative grid grid-cols-1 gap-12 lg:grid-cols-2">
         {/* left */}
         <div className="space-y-6">
           <Badge

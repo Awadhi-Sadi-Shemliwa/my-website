@@ -39,7 +39,7 @@ const item = {
 
 function Grid({ children }: { children: React.ReactNode }) {
   return (
-    <motion.div variants={stagger} initial="hidden" animate="show" className="grid gap-4 sm:grid-cols-2">
+    <motion.div variants={stagger} initial="hidden" animate="show" className="grid grid-cols-1 gap-4 sm:grid-cols-2">
       {children}
     </motion.div>
   );
@@ -283,7 +283,7 @@ export default function ZoneContent({ zone, accent }: { zone: ZoneId; accent: st
             <h3 className="mb-3 flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-white/40">
               <BadgeCheck size={14} /> Certifications
             </h3>
-            <motion.div variants={stagger} initial="hidden" animate="show" className="grid gap-2.5 sm:grid-cols-2">
+            <motion.div variants={stagger} initial="hidden" animate="show" className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
               {certifications.map((c) => (
                 <motion.a
                   key={c.title}
@@ -320,7 +320,7 @@ export default function ZoneContent({ zone, accent }: { zone: ZoneId; accent: st
             Need a website or web app? Here's where to start. Every project is tailored — these are
             starting points, not limits.
           </p>
-          <motion.div variants={stagger} initial="hidden" animate="show" className="grid gap-4 sm:grid-cols-3">
+          <motion.div variants={stagger} initial="hidden" animate="show" className="grid grid-cols-1 gap-4 sm:grid-cols-3">
             {services.map((s) => (
               <motion.div
                 key={s.tier}
@@ -367,7 +367,7 @@ export default function ZoneContent({ zone, accent }: { zone: ZoneId; accent: st
             You've reached the Control Tower. Let's build something the world remembers — reach out
             on any channel below.
           </p>
-          <motion.div variants={stagger} initial="hidden" animate="show" className="grid gap-3 sm:grid-cols-2">
+          <motion.div variants={stagger} initial="hidden" animate="show" className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             {[
               { icon: <Mail size={18} />, label: profile.contacts.email, url: `mailto:${profile.contacts.email}` },
               { icon: <Phone size={18} />, label: profile.contacts.phone, url: `tel:${profile.contacts.phone.replace(/\s/g, '')}` },
