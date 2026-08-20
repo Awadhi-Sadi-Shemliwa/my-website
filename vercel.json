@@ -1,7 +1,8 @@
 {
+  "cleanUrls": true,
   "rewrites": [
-    { "source": "/simulator", "destination": "/simulator/index.html" },
-    { "source": "/game", "destination": "/game/index.html" },
+    { "source": "/simulator", "destination": "/simulator.html" },
+    { "source": "/game", "destination": "/game.html" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }

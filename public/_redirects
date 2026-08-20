@@ -1,5 +1,7 @@
-# The build emits real per-route documents (plugins/seo.ts) so each route keeps
-# its own title, description and JSON-LD. Serve those before the SPA fallback.
-/simulator  /simulator/index.html  200
-/game       /game/index.html       200
-/*          /index.html            200
+# The build emits a real document per route (plugins/seo.ts) so each keeps its
+# own title, description and JSON-LD. Serve those before the SPA fallback.
+# Flat .html files, not directories — a directory would make the host redirect
+# /simulator to /simulator/ and put a hop in front of every sitemap URL.
+/simulator  /simulator.html  200
+/game       /game.html       200
+/*          /index.html      200

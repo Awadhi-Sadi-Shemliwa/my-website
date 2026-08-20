@@ -10,8 +10,8 @@
  * robots.txt and sitemap.xml are generated here rather than checked into
  * public/ so the origin stays written down in exactly one place (src/lib/seo).
  */
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { dirname, join, resolve } from 'node:path';
+import { readFileSync, writeFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
 import type { Plugin } from 'vite';
 import { ROUTES, headTagsFor, robotsTxt, sitemapXml } from '../src/lib/seo';
 
@@ -51,10 +51,13 @@ export function seo(): Plugin {
 
       for (const route of ROUTES) {
         const html = withHead(shell, route.path);
-        // '/' overwrites the shell itself; '/simulator' -> dist/simulator/index.html
+        // '/' overwrites the shell itself; '/simulator' -> dist/simulator.html.
+        // Deliberately a flat file rather than simulator/index.html: a directory
+        // makes Netlify 301 /simulator -> /simulator/, which would send every
+        // sitemap URL through a redirect to a page that canonicalises straight
+        // back to the slash-less form.
         const target =
-          route.path === '/' ? indexPath : join(outDir, route.path.slice(1), 'index.html');
-        mkdirSync(dirname(target), { recursive: true });
+          route.path === '/' ? indexPath : join(outDir, `${route.path.slice(1)}.html`);
         writeFileSync(target, html, 'utf8');
       }
 
