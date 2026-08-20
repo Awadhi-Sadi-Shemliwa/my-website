@@ -108,6 +108,12 @@ description, canonical and JSON-LD, then emits `sitemap.xml` and `robots.txt`.
 The origin is written down once, in `profile.contacts.website`. Change it there
 and the canonicals, OG URLs, sitemap and robots.txt all follow.
 
+**Do not delete `public/googlecd7be37b7842140b.html`.** It is Google Search
+Console's ownership token for the site — Google re-checks it periodically, and
+removing it un-verifies the property. `src/lib/seo.ts` also carries
+`GOOGLE_SITE_VERIFICATION` / `BING_SITE_VERIFICATION` constants for the meta-tag
+method; either approach works, and an empty constant emits nothing.
+
 ## Customize
 
 Almost everything lives in **`src/data/`**:
