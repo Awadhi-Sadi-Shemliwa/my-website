@@ -7,6 +7,9 @@ interface BlurTextProps {
   direction?: 'top' | 'bottom';
   className?: string;
   style?: React.CSSProperties;
+  /** Element to render as. `span` lets the hero nest two of these inside one
+      real <h1> without emitting invalid <p>-in-<h1> markup. */
+  as?: 'p' | 'span' | 'div';
 }
 
 /** Text that un-blurs + slides in per word/letter when scrolled into view. */
@@ -17,9 +20,10 @@ export const BlurText: React.FC<BlurTextProps> = ({
   direction = 'top',
   className = '',
   style,
+  as: Tag = 'p',
 }) => {
   const [inView, setInView] = useState(false);
-  const ref = useRef<HTMLParagraphElement>(null);
+  const ref = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const node = ref.current;
@@ -41,7 +45,7 @@ export const BlurText: React.FC<BlurTextProps> = ({
   );
 
   return (
-    <p ref={ref} className={`inline-flex flex-wrap ${className}`} style={style}>
+    <Tag ref={ref as React.RefObject<any>} className={`inline-flex flex-wrap ${className}`} style={style}>
       {segments.map((segment, i) => (
         <span
           key={i}
@@ -59,6 +63,6 @@ export const BlurText: React.FC<BlurTextProps> = ({
           {animateBy === 'words' && i < segments.length - 1 ? ' ' : ''}
         </span>
       ))}
-    </p>
+    </Tag>
   );
 };

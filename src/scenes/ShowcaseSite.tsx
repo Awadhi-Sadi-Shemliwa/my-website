@@ -40,6 +40,7 @@ import {
   skills,
   techStack,
   clients,
+  analysisLenses,
 } from '../data/profile';
 import { ProjectCard } from '../components/ui/project-card';
 import { sfx } from '../lib/sound';
@@ -334,20 +335,28 @@ export default function ShowcaseSite() {
               Hi, I'm
             </motion.p>
 
-            <BlurText
-              text="AWADHI"
-              animateBy="letters"
-              delay={90}
-              className="justify-center font-display text-[19vw] font-bold uppercase leading-[0.8] tracking-tighter sm:text-[13vw] xl:text-[9rem]"
-              style={{ color: 'var(--name-green)' }}
-            />
-            <BlurText
-              text="SHEMLIWA"
-              animateBy="letters"
-              delay={90}
-              className="justify-center font-display text-[14vw] font-bold uppercase leading-[0.8] tracking-tighter sm:text-[10vw] xl:text-[7rem]"
-              style={{ color: 'var(--name-blue)' }}
-            />
+            {/* The page's only <h1>. Both lines render as spans inside it so the
+                name is one real heading for crawlers and screen readers. */}
+            <h1 className="flex flex-col items-center" aria-label={`${profile.fullName} — ${profile.role}`}>
+              <BlurText
+                as="span"
+                text="AWADHI"
+                animateBy="letters"
+                delay={90}
+                className="justify-center font-display text-[19vw] font-bold uppercase leading-[0.8] tracking-tighter sm:text-[13vw] xl:text-[9rem]"
+                style={{ color: 'var(--name-green)' }}
+              />
+              {/* Without this the heading's text content reads "AWADHISHEMLIWA" */}
+              <span className="sr-only"> </span>
+              <BlurText
+                as="span"
+                text="SHEMLIWA"
+                animateBy="letters"
+                delay={90}
+                className="justify-center font-display text-[14vw] font-bold uppercase leading-[0.8] tracking-tighter sm:text-[10vw] xl:text-[7rem]"
+                style={{ color: 'var(--name-blue)' }}
+              />
+            </h1>
 
             <motion.div
               initial={{ opacity: 0, y: 16 }}
@@ -359,9 +368,10 @@ export default function ShowcaseSite() {
                 <Sparkles size={12} className="text-tz-yellow" /> {profile.role}
               </Badge>
               <p className="max-w-2xl text-[15px] leading-relaxed text-muted-foreground sm:text-lg">
-                {profile.tagline} Full-stack developer in Dar es Salaam — React on the front,
-                Python, Django and FastAPI behind it, AI woven through — and a certified junior
-                data analyst who cleans, analyses and models the data underneath.
+                {profile.tagline} Certified junior data analyst in Dar es Salaam — cleaning,
+                analysing and modelling the data underneath — and the full-stack developer who
+                builds the product on top: React on the front, Python, Django and FastAPI behind
+                it, AI woven through.
               </p>
               <div className="mt-1 flex w-full flex-col items-center gap-2">
                 <div className="flex w-full flex-col items-stretch justify-center gap-3 sm:w-auto sm:flex-row sm:items-center">
@@ -410,13 +420,6 @@ export default function ShowcaseSite() {
             </motion.div>
           </motion.div>
 
-          <motion.div
-            animate={{ y: [0, 10, 0] }}
-            transition={{ duration: 1.5, repeat: Infinity }}
-            className="absolute bottom-8 left-1/2 -translate-x-1/2"
-          >
-            <ChevronDown className="h-6 w-6 text-muted-foreground/70" />
-          </motion.div>
         </section>
 
         {/* ===== ABOUT (glass bento) ===== */}
@@ -489,31 +492,69 @@ export default function ShowcaseSite() {
         <AuroraSection id="snapshot">
           <SectionHead index="04" kicker="At a glance" title="The snapshot." />
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-            {/* stats */}
-            <Reveal className="lg:col-span-2">
+            {/* the four lenses of analysis — the numbers themselves live once,
+                up in "The full picture" */}
+            <Reveal className="lg:col-span-4">
               <div className="bento h-full">
-                <div className="mb-4 text-xs uppercase tracking-[0.25em] text-muted-foreground/70">By the numbers</div>
-                <div className="grid grid-cols-2 gap-4">
-                  {[
-                    { n: `${profile.stats.projects}+`, l: 'Live projects', c: flagInk[0] },
-                    { n: profile.stats.repos, l: 'Repositories', c: flagInk[2] },
-                    { n: profile.stats.certifications, l: 'Certifications', c: flagInk[1] },
-                    { n: `${profile.stats.yearsExperience}y`, l: 'Building', c: flagInk[0] },
-                  ].map((s) => (
-                    <div key={s.l} className="rounded-2xl border border-border/50 bg-background/40 p-4">
-                      <div className="font-display text-3xl font-bold" style={{ color: s.c }}>{s.n}</div>
-                      <div className="text-[11px] uppercase tracking-wide text-muted-foreground/75">{s.l}</div>
+                <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
+                  <div className="text-xs uppercase tracking-[0.25em] text-muted-foreground/70">
+                    How I read data
+                  </div>
+                  <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground/60">
+                    what → why → what may happen → what to do
+                  </div>
+                </div>
+                <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                  {analysisLenses.map((lens, i) => (
+                    <div
+                      key={lens.id}
+                      className="relative overflow-hidden rounded-2xl border border-border/50 bg-background/40 p-4"
+                    >
+                      <span
+                        className="absolute inset-x-0 top-0 h-0.5"
+                        style={{ background: flagInk[i % 3] }}
+                      />
+                      <div className="mb-1 flex items-center gap-2">
+                        <span aria-hidden className="text-base">{lens.emoji}</span>
+                        <span className="font-display text-lg font-semibold text-foreground">
+                          {lens.label}
+                        </span>
+                      </div>
+                      <div
+                        className="mb-3 font-mono text-[11px] font-semibold uppercase tracking-wide"
+                        style={{ color: flagInk[i % 3] }}
+                      >
+                        {lens.question}
+                      </div>
+                      <ul className="space-y-1.5">
+                        {lens.points.map((point) => (
+                          <li
+                            key={point}
+                            className="flex gap-2 text-[12.5px] leading-relaxed text-muted-foreground"
+                          >
+                            <span aria-hidden className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-current opacity-50" />
+                            {point}
+                          </li>
+                        ))}
+                      </ul>
+                      {lens.note && (
+                        <p className="mt-3 rounded-xl border border-border/50 bg-background/60 p-2.5 text-[11.5px] leading-relaxed text-muted-foreground/90">
+                          <span className="font-semibold text-foreground">PesaLens · </span>
+                          {lens.note}
+                        </p>
+                      )}
                     </div>
                   ))}
                 </div>
               </div>
             </Reveal>
 
-            {/* availability + location */}
-            <Reveal delay={0.05} className="lg:col-span-2">
-              <div className="bento flex h-full flex-col justify-between">
+            {/* availability + location — a full-width banner, so the two tall
+                cards below it can pair off at matching heights */}
+            <Reveal delay={0.05} className="lg:col-span-4">
+              <div className="bento flex h-full flex-col gap-4 md:flex-row md:items-center md:justify-between md:gap-8">
                 <div className="tz-flag-bar absolute inset-x-0 top-0 h-1 opacity-70" />
-                <div>
+                <div className="md:max-w-3xl">
                   <div className="mb-3 flex items-center gap-2 text-tz-green">
                     <span className="h-2 w-2 animate-pulse rounded-full bg-tz-green" />
                     <span className="text-xs font-semibold uppercase tracking-wide">Available for work</span>
@@ -524,7 +565,7 @@ export default function ShowcaseSite() {
                     and open to freelance and data projects alongside it.
                   </p>
                 </div>
-                <div className="mt-4 flex items-center gap-2 text-sm text-muted-foreground">
+                <div className="flex shrink-0 items-center gap-2 text-sm text-muted-foreground">
                   <MapPin size={15} className="text-tz-yellow" /> {profile.location.city},{' '}
                   {profile.location.country} 🇹🇿
                 </div>
@@ -766,7 +807,7 @@ export default function ShowcaseSite() {
                 { icon: <Github size={16} />, label: 'GitHub', url: profile.contacts.github },
                 { icon: <Instagram size={16} />, label: '@its_awadhi123', url: profile.contacts.instagram },
                 { icon: <Instagram size={16} />, label: '@pesalens', url: profile.contacts.pesalensInstagram },
-                { icon: <Globe size={16} />, label: 'Website', url: profile.contacts.website },
+                
               ].map((c) => (
                 <a
                   key={c.label}

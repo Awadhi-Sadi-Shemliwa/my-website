@@ -2,6 +2,7 @@ import { Suspense, lazy, useEffect } from 'react';
 import { Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { useGame } from './store/useGame';
 import { setMuted } from './lib/sound';
+import { useRouteSeo } from './lib/useSeo';
 
 import BootLoader from './scenes/BootLoader';
 import SoundToggle from './components/ui/SoundToggle';
@@ -44,6 +45,7 @@ export default function App() {
   const muted = useGame((s) => s.muted);
   const location = useLocation();
   useLegacySceneRedirect();
+  useRouteSeo();
 
   useEffect(() => {
     setMuted(muted);

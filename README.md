@@ -1,6 +1,6 @@
 # Awadhi Zone — Interactive 3D Portfolio 🌍🚗
 
-An interactive, game-like portfolio for **Awadhi Sadi Shemliwa** — full-stack developer (React · Python · Django · FastAPI) and DataCamp-certified junior data analyst from Dar es Salaam, Tanzania.
+An interactive, game-like portfolio for **Awadhi Sadi Shemliwa** — DataCamp-certified junior data analyst and full-stack developer (React · Python · Django · FastAPI) from Dar es Salaam, Tanzania.
 
 The site is split into three pages:
 
@@ -83,12 +83,42 @@ Old `?scene=` links on `/` still work — they redirect to the matching route.
 > **Deploying:** these are real routes, so the host must rewrite unknown paths to
 > `index.html`. `public/_redirects` (Netlify) and `vercel.json` (Vercel) are both committed.
 
+## SEO
+
+The app is client-rendered, so every route would otherwise ship the landing
+page's `<head>`. `plugins/seo.ts` fixes that at build time: it takes the built
+`dist/index.html` and writes one document per route with its own title,
+description, canonical and JSON-LD, then emits `sitemap.xml` and `robots.txt`.
+
+- **`src/lib/seo.ts`** — the single source of truth. `ROUTES` holds the copy per
+  route; `jsonLdFor()` builds the schema.org `@graph` (Person, WebSite,
+  ProfilePage/WebPage, ItemList of projects, OfferCatalog of services,
+  WebApplication, BreadcrumbList) straight from `src/data/profile.ts`, so the
+  structured data can never drift from what the page says. Imported by both the
+  app and `vite.config.ts`.
+- **`src/lib/useSeo.ts`** — re-applies those tags on client-side navigation, and
+  keeps the canonical on the clean path so the `?to=` / `?scene=` / `?zone=`
+  deep links don't split ranking signal.
+- **`index.html`** — the block between `<!-- seo:start -->` and `<!-- seo:end -->`
+  is generated. Edit `ROUTES` in `src/lib/seo.ts`, not the HTML.
+- **`scripts/og/make-og.py`** — regenerates `public/og-image.png` (1200×630) and
+  the PWA/Apple icons from the signature wordmark. Needs Pillow; run it only
+  when the brand assets change.
+
+The origin is written down once, in `profile.contacts.website`. Change it there
+and the canonicals, OG URLs, sitemap and robots.txt all follow.
+
 ## Customize
 
 Almost everything lives in **`src/data/`**:
 
-- `profile.ts` — name, contacts, stats, skills, projects, achievements, education, certifications, services/pricing, passions.
+- `profile.ts` — name, contacts, stats, skills, projects, the four analysis
+  lenses, achievements, education, certifications, services/pricing, passions.
 - `zones.ts` — the buildings along the street (label, position, color, icon).
+
+The Repositories stat is not hardcoded — `src/lib/github.ts` reads the live
+public-repo count from the GitHub API (cached 12h) and falls back to
+`profile.stats.repos` when the network or the rate limit says no.
 
 Drop a new headshot/logo into `public/`, update the CV at `public/Awadhi-Shemliwa-CV.pdf`, and you're set.
 

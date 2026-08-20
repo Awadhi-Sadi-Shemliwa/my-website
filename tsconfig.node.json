@@ -1,6 +1,8 @@
 {
   "compilerOptions": {
     "composite": true,
+    "target": "ES2022",
+    "lib": ["ES2022"],
     "skipLibCheck": true,
     "module": "ESNext",
     "moduleResolution": "bundler",
@@ -13,5 +15,7 @@
     "outDir": "./node_modules/.tmp/vite-config",
     "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.node.tsbuildinfo"
   },
-  "include": ["vite.config.ts"]
+  // seo.ts + profile.ts are deliberately shared with the app project: the build
+  // plugin renders the very same route metadata the app uses at runtime.
+  "include": ["vite.config.ts", "plugins/**/*.ts", "src/lib/seo.ts", "src/data/profile.ts"]
 }

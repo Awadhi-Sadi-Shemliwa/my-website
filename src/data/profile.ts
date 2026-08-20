@@ -5,7 +5,7 @@
 export const profile = {
   name: 'Awadhi Shemliwa',
   fullName: 'Awadhi Sadi Shemliwa',
-  role: 'Full-Stack Developer · Data Analyst',
+  role: 'Junior Data Analyst · Full-Stack Developer',
   tagline: 'I build the product — and read the data behind it.',
   location: {
     city: 'Dar es Salaam',
@@ -35,7 +35,7 @@ export const profile = {
   // Headline dashboard stats
   stats: {
     projects: 8,
-    repos: 24,
+    repos: 11,
     certifications: 1,
     yearsExperience: 3,
     clients: 5,
@@ -104,6 +104,70 @@ export const capabilities: Capability[] = [
   },
 ];
 
+/* ===== The four lenses of data analysis =====
+   Shown in the "snapshot" section on the landing page. The predictive card
+   carries the PesaLens note because that is the lens the product actually runs
+   on — live market data against the surplus in a statement. */
+export type AnalysisLens = {
+  id: string;
+  label: string;
+  /** The one question this lens answers. */
+  question: string;
+  emoji: string;
+  points: string[];
+  /** Optional real-world tie-in (currently PesaLens, on the predictive card). */
+  note?: string;
+};
+
+export const analysisLenses: AnalysisLens[] = [
+  {
+    id: 'descriptive',
+    label: 'Descriptive',
+    question: 'What happened?',
+    emoji: '\u{1F4CA}',
+    points: [
+      'Total sales were $50,000 last month.',
+      '500 customers purchased products.',
+      'Sales decreased by 10% against the previous month.',
+    ],
+  },
+  {
+    id: 'diagnostic',
+    label: 'Diagnostic',
+    question: 'Why did it happen?',
+    emoji: '\u{1F50D}',
+    points: [
+      'Sales fell because fewer customers purchased.',
+      'Loan defaults rose among low-income, high-DTI customers.',
+      'Website traffic dropped on poor internet performance.',
+    ],
+  },
+  {
+    id: 'predictive',
+    label: 'Predictive',
+    question: 'What may happen?',
+    emoji: '\u{1F52E}',
+    points: [
+      'Sales may increase by 15% next month.',
+      'A customer may default on a loan.',
+      'Demand for a product may rise next month.',
+    ],
+    note:
+      'The lens PesaLens runs on — it matches live DSE and other stock data against the surplus in your bank statement, then projects what that holding is worth in a year.',
+  },
+  {
+    id: 'prescriptive',
+    label: 'Prescriptive',
+    question: 'What should we do?',
+    emoji: '\u{1F3AF}',
+    points: [
+      'Offer a 10% discount to lift sales.',
+      'Reduce loan approval for high default risk.',
+      'Increase stock — demand is expected to rise.',
+    ],
+  },
+];
+
 /* ===== Where he's worked ===== */
 export type Role = {
   company: string;
@@ -124,14 +188,14 @@ export const experience: Role[] = [
   },
   {
     company: 'PesaLens',
-    title: 'Founder · Full-Stack & Data',
+    title: 'Founder · Data & Full-Stack',
     period: '2025 — present',
     detail:
       'Designed, built and shipped a financial-intelligence product end to end: the parsing and cleaning pipeline, the analysis layer, the API and the interface.',
   },
   {
     company: 'Freelance · Dar es Salaam',
-    title: 'Full-Stack Developer',
+    title: 'Data Analyst & Full-Stack Developer',
     period: '2023 — present',
     detail:
       'Websites and web apps for Tanzanian companies and communities — SHEHITA, SHEDA GS, Python Tanzania, PyCon, PyData and Django Girls.',

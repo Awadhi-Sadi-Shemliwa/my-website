@@ -4,6 +4,7 @@ import { motion, type Variants } from 'framer-motion';
 import type { LucideIcon } from 'lucide-react';
 import { ArrowUpRight, Github, Globe, Instagram, MapPin } from 'lucide-react';
 import { profile } from '../../data/profile';
+import { useRepoCount } from '../../lib/github';
 
 type Highlight = { title: string; description: string };
 type SocialLink = { label: string; handle: string; href: string; icon: LucideIcon };
@@ -16,7 +17,7 @@ const highlights: Highlight[] = [
   {
     title: 'Flagship — PesaLens',
     description:
-      'Where the data science and the full-stack work meet: raw bank and mobile-money statements cleaned, categorised and explained. Pipeline, API and interface all his — follow @pesalens on Instagram.',
+      'Where the data work and the full-stack build meet: raw bank and mobile-money statements cleaned, categorised and explained. Pipeline, API and interface all his — follow @pesalens on Instagram.',
   },
   {
     title: 'What he can build',
@@ -29,7 +30,7 @@ const socialLinks: SocialLink[] = [
   { label: 'GitHub', handle: 'Awadhi-Sadi-Shemliwa', href: profile.contacts.github, icon: Github },
   { label: 'Instagram', handle: '@its_awadhi123', href: profile.contacts.instagram, icon: Instagram },
   { label: 'PesaLens', handle: '@pesalens', href: profile.contacts.pesalensInstagram, icon: Instagram },
-  { label: 'Website', handle: 'awadhishemliwa.com', href: profile.contacts.website, icon: Globe },
+  { label: 'Website', handle: 'awadhishemliwa.abrdns.com', href: profile.contacts.website, icon: Globe },
 ];
 
 // Theme-aware flag tones — these are rendered as *text*, so they follow the
@@ -37,10 +38,12 @@ const socialLinks: SocialLink[] = [
 const flag = ['var(--tz-green)', 'var(--tz-yellow)', 'var(--tz-blue)'];
 
 /** Fills the right column so it reaches the (much taller) left one with real
-    content instead of a gap. Mirrors the snapshot section's stat tiles. */
-const stats = [
+    content instead of a gap. Since the snapshot section dropped its duplicate
+    tiles, this is the only place the headline numbers appear on the landing
+    page. `repos` arrives live from GitHub. */
+const statTiles = (repos: number) => [
   { n: `${profile.stats.projects}+`, l: 'Live projects', c: flag[0] },
-  { n: `${profile.stats.repos}`, l: 'Repositories', c: flag[2] },
+  { n: `${repos}`, l: 'Repositories', c: flag[2] },
   { n: `${profile.stats.certifications}`, l: 'Certifications', c: flag[1] },
   { n: `${profile.stats.yearsExperience}y`, l: 'Building', c: flag[0] },
 ];
@@ -56,6 +59,8 @@ const itemVariants: Variants = {
 
 /** Premium glass "insight" bento — adapted to Awadhi, flag-tinted. */
 export function ProfileGlassCard({ onCta }: { onCta?: () => void }) {
+  const stats = statTiles(useRepoCount());
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 40 }}
@@ -80,15 +85,15 @@ export function ProfileGlassCard({ onCta }: { onCta?: () => void }) {
 
           <div className="space-y-4">
             <h2 className="text-2xl font-semibold tracking-tight text-foreground md:text-3xl">
-              {profile.fullName} — Full-Stack Developer & Data Analyst
+              {profile.fullName} — Data Analyst & Full-Stack Developer
             </h2>
             <p className="max-w-xl text-base leading-relaxed text-foreground/70">
-              A full-stack developer from Dar es Salaam who builds the whole thing: React and
-              TypeScript on the front, Python with Django and FastAPI behind it, and AI integrated
-              into the product rather than bolted on. He is also a DataCamp-certified Junior Data
-              Analyst — he cleans messy real-world data, runs train/test splits and turns the
-              results into visualisations people can act on. Websites, web apps, mobile apps and
-              the analysis underneath them, from one pair of hands.
+              A DataCamp-certified junior data analyst from Dar es Salaam who cleans messy
+              real-world data, runs train/test splits and turns the results into visualisations
+              people can act on. He is also the full-stack developer who builds the product on
+              top of it: React and TypeScript on the front, Python with Django and FastAPI behind
+              it, and AI integrated rather than bolted on. The analysis and the websites, web apps
+              and mobile apps it feeds, from one pair of hands.
             </p>
           </div>
 
@@ -141,7 +146,7 @@ export function ProfileGlassCard({ onCta }: { onCta?: () => void }) {
 
               <h3 className="text-2xl font-semibold tracking-tight text-foreground">{profile.fullName}</h3>
               <p className="mt-1 text-xs font-semibold uppercase tracking-[0.35em] text-foreground/45">
-                Full-Stack Dev · Data Analyst
+                Data Analyst · Full-Stack Dev
               </p>
               <p className="mt-4 max-w-sm text-sm leading-relaxed text-foreground/70">
                 Shipping products from Dar es Salaam — and reading the data that tells him whether

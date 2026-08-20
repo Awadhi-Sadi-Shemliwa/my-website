@@ -1,0 +1,46 @@
+# Netlify build config, pinned here rather than left to the dashboard so a
+# fresh deploy (or a new site) reproduces exactly what runs locally.
+#
+# Routing lives in public/_redirects, not here — Netlify processes that file
+# first, and keeping one source avoids two sets of rules disagreeing.
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# Vite fingerprints everything in /assets, so those URLs can never go stale.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Brand and texture assets change rarely, and always under a new deploy.
+[[headers]]
+  for = "/textures/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/projects/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+# The route documents carry the per-route <head> (see plugins/seo.ts). They must
+# revalidate, or a crawler can be served yesterday's metadata after a redeploy.
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/sitemap.xml"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"
+
+[[headers]]
+  for = "/robots.txt"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"

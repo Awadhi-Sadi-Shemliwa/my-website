@@ -16,6 +16,7 @@ import Globe from '../components/globe/Globe';
 import Counter from '../components/ui/Counter';
 import { useGame } from '../store/useGame';
 import { profile } from '../data/profile';
+import { useRepoCount } from '../lib/github';
 import { sfx } from '../lib/sound';
 
 const stat = (icon: JSX.Element, label: string, value: number, suffix = '') => ({
@@ -25,14 +26,17 @@ const stat = (icon: JSX.Element, label: string, value: number, suffix = '') => (
   suffix,
 });
 
-const STATS = [
+/** `repos` comes in live from GitHub, so the HUD is built per render rather
+    than once at module scope. */
+const buildStats = (repos: number) => [
   stat(<Briefcase size={16} />, 'Live Projects', profile.stats.projects, '+'),
-  stat(<GitBranch size={16} />, 'Repositories', profile.stats.repos, ''),
+  stat(<GitBranch size={16} />, 'Repositories', repos, ''),
   stat(<Award size={16} />, 'Certifications', profile.stats.certifications, ''),
   stat(<Clock size={16} />, 'Years Building', profile.stats.yearsExperience, ''),
 ];
 
 export default function GlobeScene() {
+  const stats = buildStats(useRepoCount());
   const setPhase = useGame((s) => s.setPhase);
   const setInteracted = useGame((s) => s.setInteracted);
   const [now, setNow] = useState(new Date());
@@ -135,17 +139,19 @@ export default function GlobeScene() {
             <div className="chip mb-3">
               <Sparkles size={12} /> Interactive Portfolio · v1.0
             </div>
-            <h1 className="font-display text-2xl font-semibold leading-[1.05] tracking-tight text-white sm:text-4xl lg:text-5xl">
-              The world of a <span className="shimmer-text">Tanzanian</span> full-stack developer.
+            <h1 className="font-display text-xl font-semibold leading-[1.08] tracking-tight text-white sm:text-3xl lg:text-4xl">
+              The world of a <span className="shimmer-text">Tanzanian</span> junior data analyst
+              and full-stack developer.
             </h1>
             <p className="mt-3 hidden max-w-sm text-sm leading-relaxed text-white/60 sm:block">
-              React, Python, Django &amp; FastAPI — plus the data science underneath. Spin the planet,
-              find the glowing beacon over Dar es Salaam, then land and explore the Awadhi Zone.
+              Data cleaning, analysis and models — plus the React, Python, Django &amp; FastAPI
+              product built on top. Spin the planet, find the glowing beacon over Dar es Salaam,
+              then land and explore the Awadhi Zone.
             </p>
           </motion.div>
 
           <div className="grid grid-cols-4 gap-2 sm:max-w-sm sm:grid-cols-2 sm:gap-3">
-            {STATS.map((s, i) => (
+            {stats.map((s, i) => (
               <motion.div
                 key={s.label}
                 custom={i}

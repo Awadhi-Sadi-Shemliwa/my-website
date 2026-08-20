@@ -360,7 +360,7 @@ export default function ZoneContent({ zone, accent }: { zone: ZoneId; accent: st
               { icon: <Mail size={18} />, label: profile.contacts.email, url: `mailto:${profile.contacts.email}` },
               { icon: <Phone size={18} />, label: profile.contacts.phone, url: `tel:${profile.contacts.phone.replace(/\s/g, '')}` },
               { icon: <Github size={18} />, label: 'GitHub', url: profile.contacts.github },
-              { icon: <Globe size={18} />, label: 'awadhishemliwa.com', url: profile.contacts.website },
+              { icon: <Globe size={18} />, label: 'awadhishemliwa.abrdns.com', url: profile.contacts.website },
               { icon: <Instagram size={18} />, label: '@its_awadhi123', url: profile.contacts.instagram },
               { icon: <Instagram size={18} />, label: '@pesalens', url: profile.contacts.pesalensInstagram },
             ].map((c) => (

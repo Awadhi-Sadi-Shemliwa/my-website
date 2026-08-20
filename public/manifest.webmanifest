@@ -1,0 +1,50 @@
+{
+  "name": "Awadhi Shemliwa — Junior Data Analyst & Full-Stack Developer",
+  "short_name": "Awadhi Zone",
+  "description": "The interactive portfolio of Awadhi Sadi Shemliwa — junior data analyst and full-stack developer in Dar es Salaam, Tanzania.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#05070d",
+  "theme_color": "#05070d",
+  "lang": "en",
+  "dir": "ltr",
+  "categories": [
+    "portfolio",
+    "productivity",
+    "education"
+  ],
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Simulator",
+      "url": "/simulator",
+      "description": "Fly into the Awadhi Zone"
+    },
+    {
+      "name": "The Awadhi Zone",
+      "url": "/game",
+      "description": "Drive through the 3D portfolio"
+    }
+  ]
+}
