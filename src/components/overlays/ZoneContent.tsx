@@ -285,15 +285,27 @@ export default function ZoneContent({ zone, accent }: { zone: ZoneId; accent: st
             </h3>
             <motion.div variants={stagger} initial="hidden" animate="show" className="grid gap-2.5 sm:grid-cols-2">
               {certifications.map((c) => (
-                <motion.div key={c.title} variants={item} className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.03] p-3">
+                <motion.a
+                  key={c.title}
+                  variants={item}
+                  href={c.file}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.03] p-3 transition-colors hover:border-white/25 hover:bg-white/[0.06]"
+                >
                   <BadgeCheck size={18} style={{ color: accent }} />
                   <div className="min-w-0">
                     <div className="truncate text-[13px] font-medium text-white">{c.title}</div>
                     <div className="text-[11px] text-white/45">
-                      {c.issuer} · {c.year}
+                      {c.issuer} · {c.awarded ?? c.year}
                     </div>
+                    {c.credentialId && (
+                      <div className="truncate font-mono text-[9px] uppercase tracking-wide text-white/30">
+                        ID {c.credentialId}
+                      </div>
+                    )}
                   </div>
-                </motion.div>
+                </motion.a>
               ))}
             </motion.div>
           </div>

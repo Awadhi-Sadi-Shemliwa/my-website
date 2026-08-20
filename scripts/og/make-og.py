@@ -136,7 +136,7 @@ def make_og() -> None:
     tracked_text(
         d,
         (W / 2, y),
-        "JUNIOR DATA ANALYST  ·  FULL-STACK DEVELOPER",
+        "ASSOCIATE DATA SCIENTIST  ·  FULL-STACK DEVELOPER",
         subtitle_f,
         (255, 255, 255, 244),
         tracking=2.2,

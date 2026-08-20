@@ -140,8 +140,8 @@ export default function GlobeScene() {
               <Sparkles size={12} /> Interactive Portfolio · v1.0
             </div>
             <h1 className="font-display text-xl font-semibold leading-[1.08] tracking-tight text-white sm:text-3xl lg:text-4xl">
-              The world of a <span className="shimmer-text">Tanzanian</span> junior data analyst
-              and full-stack developer.
+              The world of a <span className="shimmer-text">Tanzanian</span> associate data
+              scientist and full-stack developer.
             </h1>
             <p className="mt-3 hidden max-w-sm text-sm leading-relaxed text-white/60 sm:block">
               Data cleaning, analysis and models — plus the React, Python, Django &amp; FastAPI

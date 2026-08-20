@@ -368,8 +368,8 @@ export default function ShowcaseSite() {
                 <Sparkles size={12} className="text-tz-yellow" /> {profile.role}
               </Badge>
               <p className="max-w-2xl text-[15px] leading-relaxed text-muted-foreground sm:text-lg">
-                {profile.tagline} Certified junior data analyst in Dar es Salaam — cleaning,
-                analysing and modelling the data underneath — and the full-stack developer who
+                {profile.tagline} DataCamp-certified Associate Data Scientist in Dar es Salaam —
+                cleaning, analysing and modelling the data underneath — and the full-stack developer who
                 builds the product on top: React on the front, Python, Django and FastAPI behind
                 it, AI woven through.
               </p>
@@ -739,15 +739,41 @@ export default function ShowcaseSite() {
                   <BadgeCheck size={14} className="text-tz-blue" /> Certifications
                 </h3>
                 <div className="grid gap-2.5 sm:grid-cols-2">
-                  {certifications.map((c) => (
-                    <div key={c.title} className="flex items-center gap-2.5 rounded-xl border border-border/50 bg-background/40 p-3">
-                      <BadgeCheck size={16} className="shrink-0 text-accent" />
-                      <div className="min-w-0">
-                        <div className="truncate text-[12px] font-medium text-foreground">{c.title}</div>
-                        <div className="text-[10px] text-muted-foreground/75">{c.issuer} · {c.year}</div>
-                      </div>
-                    </div>
-                  ))}
+                  {certifications.map((c) => {
+                    const body = (
+                      <>
+                        <BadgeCheck size={16} className="shrink-0 text-accent" />
+                        <div className="min-w-0">
+                          <div className="truncate text-[12px] font-medium text-foreground">{c.title}</div>
+                          <div className="text-[10px] text-muted-foreground/75">
+                            {c.issuer} · {c.awarded ?? c.year}
+                          </div>
+                          {c.credentialId && (
+                            <div className="truncate font-mono text-[9px] uppercase tracking-wide text-muted-foreground/55">
+                              ID {c.credentialId}
+                            </div>
+                          )}
+                        </div>
+                        {c.file && <ArrowUpRight size={13} className="ml-auto shrink-0 text-muted-foreground/60" />}
+                      </>
+                    );
+                    const cls =
+                      'flex items-center gap-2.5 rounded-xl border border-border/50 bg-background/40 p-3';
+                    return c.file ? (
+                      <a
+                        key={c.title}
+                        href={c.file}
+                        target="_blank"
+                        rel="noreferrer"
+                        title={`View the ${c.title} certificate`}
+                        className={`${cls} transition-colors hover:border-accent/50 hover:bg-background/60`}
+                      >
+                        {body}
+                      </a>
+                    ) : (
+                      <div key={c.title} className={cls}>{body}</div>
+                    );
+                  })}
                 </div>
               </div>
             </Reveal>

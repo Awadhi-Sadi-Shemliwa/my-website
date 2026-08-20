@@ -24,7 +24,7 @@ export const SITE_URL = profile.contacts.website.replace(/\/$/, '');
 export const SITE_NAME = 'Awadhi Zone';
 export const OG_IMAGE = `${SITE_URL}/og-image.png`;
 export const OG_IMAGE_ALT =
-  'Awadhi Sadi Shemliwa — junior data analyst and full-stack developer, Dar es Salaam, Tanzania';
+  'Awadhi Sadi Shemliwa — associate data scientist and full-stack developer, Dar es Salaam, Tanzania';
 export const LOCALE = 'en_US';
 
 /**
@@ -53,9 +53,9 @@ export const ROUTES: RouteSeo[] = [
   {
     path: '/',
     title:
-      'Awadhi Shemliwa — Junior Data Analyst & Full-Stack Developer in Dar es Salaam, Tanzania',
+      'Awadhi Shemliwa — Associate Data Scientist & Full-Stack Developer in Dar es Salaam, Tanzania',
     description:
-      'Awadhi Sadi Shemliwa is a DataCamp-certified junior data analyst and full-stack developer in Dar es Salaam, Tanzania. Data cleaning, exploratory analysis, model training and visualisation — plus React, Python, Django, FastAPI and AI-integrated web, mobile and data products.',
+      'Awadhi Sadi Shemliwa is a DataCamp-certified Associate Data Scientist and full-stack developer in Dar es Salaam, Tanzania. Data cleaning, exploratory analysis, statistics and machine learning — plus React, Python, Django, FastAPI and AI-integrated web, mobile and data products.',
     ogType: 'profile',
     changefreq: 'weekly',
     priority: '1.0',
@@ -64,7 +64,7 @@ export const ROUTES: RouteSeo[] = [
     path: '/simulator',
     title: 'Simulator — Fly into the Awadhi Zone | Awadhi Shemliwa',
     description:
-      'A cinematic WebGL flight into Dar es Salaam: spin the globe, find the beacon over Tanzania and land in the Awadhi Zone — the interactive portfolio of junior data analyst and full-stack developer Awadhi Shemliwa.',
+      'A cinematic WebGL flight into Dar es Salaam: spin the globe, find the beacon over Tanzania and land in the Awadhi Zone — the interactive portfolio of associate data scientist and full-stack developer Awadhi Shemliwa.',
     ogType: 'website',
     changefreq: 'monthly',
     priority: '0.8',
@@ -73,7 +73,7 @@ export const ROUTES: RouteSeo[] = [
     path: '/game',
     title: 'The Awadhi Zone — Drive-through 3D Portfolio | Awadhi Shemliwa',
     description:
-      'Drive through a game-like 3D city built with React Three Fiber and explore the projects, data work, skills and contact details of Awadhi Shemliwa, junior data analyst and full-stack developer in Tanzania.',
+      'Drive through a game-like 3D city built with React Three Fiber and explore the projects, data work, skills and contact details of Awadhi Shemliwa, associate data scientist and full-stack developer in Tanzania.',
     ogType: 'website',
     changefreq: 'monthly',
     priority: '0.7',
@@ -105,7 +105,7 @@ const person = () => ({
   image: OG_IMAGE,
   email: `mailto:${profile.contacts.email}`,
   telephone: profile.contacts.phone,
-  jobTitle: ['Junior Data Analyst', 'Full-Stack Developer'],
+  jobTitle: ['Associate Data Scientist', 'Data Scientist', 'Full-Stack Developer'],
   description: ROUTES[0].description,
   nationality: { '@type': 'Country', name: profile.location.country },
   address: {
@@ -126,6 +126,8 @@ const person = () => ({
     recognizedBy: { '@type': 'Organization', name: c.issuer },
     dateCreated: c.year,
     description: c.detail,
+    ...(c.credentialId ? { identifier: c.credentialId } : {}),
+    ...(c.file ? { url: `${SITE_URL}${c.file}` } : {}),
   })),
   knowsAbout: Array.from(
     new Set([...capabilities.map((c) => c.label), ...skills.map((s) => s.name)])

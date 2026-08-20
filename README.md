@@ -1,6 +1,6 @@
 # Awadhi Zone — Interactive 3D Portfolio 🌍🚗
 
-An interactive, game-like portfolio for **Awadhi Sadi Shemliwa** — DataCamp-certified junior data analyst and full-stack developer (React · Python · Django · FastAPI) from Dar es Salaam, Tanzania.
+An interactive, game-like portfolio for **Awadhi Sadi Shemliwa** — DataCamp-certified Associate Data Scientist and full-stack developer (React · Python · Django · FastAPI) from Dar es Salaam, Tanzania.
 
 The site is split into three pages:
 
@@ -113,6 +113,28 @@ Console's ownership token for the site — Google re-checks it periodically, and
 removing it un-verifies the property. `src/lib/seo.ts` also carries
 `GOOGLE_SITE_VERIFICATION` / `BING_SITE_VERIFICATION` constants for the meta-tag
 method; either approach works, and an empty constant emits nothing.
+
+## The CV
+
+`public/Awadhi-Shemliwa-CV.pdf` is **generated, not hand-written**. The CV and
+the site used to drift apart — different job titles, a different certification,
+a different GPA, and a current employer that appeared on one but not the other.
+
+```
+python scripts/cv/make-cv.py
+```
+
+The script reads `src/data/profile.ts` through Node's type stripping, so role,
+experience, projects, education and certification all come from the same place
+the site renders from. Two things live only in the script, with a comment saying
+why: the earlier roles a full CV carries but the portfolio does not (Actuarial &
+Risk Consulting, Softnet), and the skills groupings.
+
+Project cards carry a `cvLine` alongside `blurb` — the site writes in the third
+person, a CV does not, so each project has both.
+
+Edit `profile.ts`, re-run the script, and commit the regenerated PDF. Keep the
+filename: it is in `sitemap.xml` and linked from the hero and the Hire Desk zone.
 
 ## Customize
 

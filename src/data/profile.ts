@@ -5,7 +5,7 @@
 export const profile = {
   name: 'Awadhi Shemliwa',
   fullName: 'Awadhi Sadi Shemliwa',
-  role: 'Junior Data Analyst · Full-Stack Developer',
+  role: 'Associate Data Scientist · Full-Stack Developer',
   tagline: 'I build the product — and read the data behind it.',
   location: {
     city: 'Dar es Salaam',
@@ -195,7 +195,7 @@ export const experience: Role[] = [
   },
   {
     company: 'Freelance · Dar es Salaam',
-    title: 'Data Analyst & Full-Stack Developer',
+    title: 'Data Scientist & Full-Stack Developer',
     period: '2023 — present',
     detail:
       'Websites and web apps for Tanzanian companies and communities — SHEHITA, SHEDA GS, Python Tanzania, PyCon, PyData and Django Girls.',
@@ -248,11 +248,19 @@ export type Project = {
   embeddable: boolean;
   /** Optional extra channel for the project (currently PesaLens' Instagram). */
   instagram?: string;
+  /**
+   * One line for the CV. The `blurb` above is written in the third person for
+   * the site; a CV needs first-person-implicit phrasing, so it gets its own.
+   * Consumed by scripts/cv/make-cv.py.
+   */
+  cvLine?: string;
 };
 
 export const projects: Project[] = [
   {
     id: 'pesalens',
+    cvLine:
+      'Built a financial-intelligence platform end to end — ingests raw CRDB, NMB, NBC, M-Pesa and Airtel statements, cleans and categorises every transaction, forecasts against live market data, and explains the result in plain language. Pipeline, analysis layer, API and interface.',
     title: 'PesaLens',
     blurb:
       'The clearest example of what Awadhi does: a financial-intelligence platform that ingests raw CRDB, NMB, NBC, M-Pesa and Airtel statements, cleans and categorises every transaction, then explains the result in plain language. Data pipeline, analysis layer, API and interface — all his.',
@@ -267,6 +275,8 @@ export const projects: Project[] = [
   },
   {
     id: 'shehita',
+    cvLine:
+      'Designed and deployed a corporate site for a scheme-administration and compliance firm — responsive, conversion-focused, built to the client brief.',
     title: 'SHEHITA (T) Ltd',
     blurb:
       'Corporate site for a Tanzanian scheme-administration and compliance firm — responsive, conversion-focused and tailored to the client brief.',
@@ -280,6 +290,8 @@ export const projects: Project[] = [
   },
   {
     id: 'shehita-system',
+    cvLine:
+      'Built the internal management system behind SHEHITA operations — authentication, records and day-to-day workflows.',
     title: 'SHEHITA System',
     blurb:
       'The internal management system running SHEHITA operations behind the scenes — authentication, records and day-to-day workflows. Login-gated, so the preview shows the front door.',
@@ -293,6 +305,8 @@ export const projects: Project[] = [
   },
   {
     id: 'shedags',
+    cvLine:
+      'Built a company site for a treated-utility-pole supplier working to TANESCO and REA standards, with traffic analytics.',
     title: 'SHEDA GS',
     blurb:
       'Company site for SHEDA General Supplies — treated utility poles built to TANESCO and REA standards, presented with a modern layout and traffic analytics.',
@@ -306,6 +320,8 @@ export const projects: Project[] = [
   },
   {
     id: 'pythontz',
+    cvLine:
+      'Built the home of the national Python community — the organisation that brought DjangoCon Africa to the continent twice.',
     title: 'Python Tanzania',
     blurb:
       'The home of the national Python community — the org that brought DjangoCon Africa to the continent twice, with its events, chapters and history in one place.',
@@ -319,6 +335,8 @@ export const projects: Project[] = [
   },
   {
     id: 'pycontz',
+    cvLine:
+      'Built the conference site for the national Python gathering — schedule, speakers and ticketing.',
     title: 'PyCon Tanzania',
     blurb:
       'Conference site for the national Python gathering — schedule, speakers and ticketing for the sixth edition in Dar es Salaam.',
@@ -332,6 +350,8 @@ export const projects: Project[] = [
   },
   {
     id: 'pydatatz',
+    cvLine:
+      'Built the site for the Tanzanian data-science community — tutorials, talks and sprints across data, ML and the Python ecosystem.',
     title: 'PyData Tanzania',
     blurb:
       'The data-science track finding its own home — tutorials, talks and sprints across data, ML and the wider Python ecosystem. The project closest to where Awadhi is heading.',
@@ -345,6 +365,8 @@ export const projects: Project[] = [
   },
   {
     id: 'djangogirls',
+    cvLine:
+      'Built the site for the free workshops that take women from zero to a deployed Django app.',
     title: 'Django Girls TZ',
     blurb:
       'A bright, welcoming site for the free workshops that take women from zero to a deployed Django app, with a mentor beside them the whole way.',
@@ -432,7 +454,7 @@ export const clients: Client[] = [
 export type Achievement = { title: string; detail: string; year: string };
 
 export const achievements: Achievement[] = [
-  { title: 'Certified Junior Data Analyst', detail: 'DataCamp certification — cleaning, exploratory analysis and visualization.', year: '2025' },
+  { title: 'Certified Associate Data Scientist', detail: 'DataCamp certification — Python, data manipulation, exploratory analysis, statistics and machine learning.', year: '2025' },
   { title: 'Frontend Developer at Subcode Africa', detail: 'Building product UI inside Binary Labs, Subcode Africa\'s engineering arm.', year: 'Present' },
   { title: 'Shipped PesaLens', detail: 'A full data pipeline and product — statements in, financial clarity out.', year: '2025' },
   { title: 'Shipped 8 live sites', detail: 'Real clients and national tech communities across Tanzania.', year: '2025' },
@@ -445,7 +467,7 @@ export const education = [
     school: 'University of Dar es Salaam',
     degree: 'BSc Computer Science',
     period: '2023 — present',
-    note: 'GPA 3.1 → 3.5',
+    note: 'Cumulative GPA 3.4 · 3.1 → 3.5 → 3.5 by year',
   },
   {
     school: 'Shamsiye Sec. & High School',
@@ -461,13 +483,31 @@ export const education = [
   },
 ];
 
-export const certifications = [
+export type Certification = {
+  title: string;
+  issuer: string;
+  year: string;
+  detail: string;
+  featured?: boolean;
+  /** Awarded date, as printed on the certificate. */
+  awarded?: string;
+  /** The issuer's verification code, printed on the certificate. */
+  credentialId?: string;
+  /** Public copy of the certificate itself, served from /public. */
+  file?: string;
+};
+
+export const certifications: Certification[] = [
   {
-    title: 'Junior Data Analyst — Certified',
+    title: 'Associate Data Scientist',
     issuer: 'DataCamp',
     year: '2025',
-    detail: 'Data cleaning, exploratory analysis, train/test workflows and visualization.',
+    detail:
+      'Python, data manipulation and joining, exploratory analysis, statistics, and supervised and unsupervised machine learning.',
     featured: true,
+    awarded: 'November 10, 2025',
+    credentialId: 'DSA0010536311655',
+    file: '/Awadhi-Shemliwa-Associate-Data-Scientist-DataCamp.pdf',
   },
 ];
 

@@ -85,12 +85,12 @@ export function ProfileGlassCard({ onCta }: { onCta?: () => void }) {
 
           <div className="space-y-4">
             <h2 className="text-2xl font-semibold tracking-tight text-foreground md:text-3xl">
-              {profile.fullName} — Data Analyst & Full-Stack Developer
+              {profile.fullName} — Associate Data Scientist & Full-Stack Developer
             </h2>
             <p className="max-w-xl text-base leading-relaxed text-foreground/70">
-              A DataCamp-certified junior data analyst from Dar es Salaam who cleans messy
-              real-world data, runs train/test splits and turns the results into visualisations
-              people can act on. He is also the full-stack developer who builds the product on
+              A DataCamp-certified Associate Data Scientist from Dar es Salaam who cleans messy
+              real-world data, runs statistics and machine-learning workflows, and turns the
+              results into visualisations people can act on. He is also the full-stack developer who builds the product on
               top of it: React and TypeScript on the front, Python with Django and FastAPI behind
               it, and AI integrated rather than bolted on. The analysis and the websites, web apps
               and mobile apps it feeds, from one pair of hands.
@@ -146,7 +146,7 @@ export function ProfileGlassCard({ onCta }: { onCta?: () => void }) {
 
               <h3 className="text-2xl font-semibold tracking-tight text-foreground">{profile.fullName}</h3>
               <p className="mt-1 text-xs font-semibold uppercase tracking-[0.35em] text-foreground/45">
-                Data Analyst · Full-Stack Dev
+                Assoc. Data Scientist · Full-Stack Dev
               </p>
               <p className="mt-4 max-w-sm text-sm leading-relaxed text-foreground/70">
                 Shipping products from Dar es Salaam — and reading the data that tells him whether
