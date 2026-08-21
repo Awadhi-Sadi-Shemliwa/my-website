@@ -474,7 +474,7 @@ export const education = [
   {
     school: 'University of Dar es Salaam',
     degree: 'BSc Computer Science',
-    period: '2023 — present',
+    period: '2022 — 2025',
     note: 'Cumulative GPA 3.4 · 3.1 → 3.5 → 3.5 by year',
   },
   {
