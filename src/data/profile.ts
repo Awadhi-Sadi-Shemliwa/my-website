@@ -570,10 +570,23 @@ export const passions: Passion[] = [
   },
 ];
 
+/** ISO 4217 code for every price below — Tanzanian Shilling. */
+export const CURRENCY = 'TZS';
+/** How that currency is written on the page. */
+export const CURRENCY_LABEL = 'Tsh';
+
+/** One rung of a pricing ladder. Three of these make a card; the middle is the one we sell. */
+export type ServicePlan = { label: string; price: string };
+
 export type Service = {
   tier: string;
+  /** Headline price — always the middle plan, the one we actually want booked. */
   price: string;
+  /** Machine-readable middle price for JSON-LD. Omitted when the tier is quote-only. */
+  amount?: number;
   unit: string;
+  /** Exactly three rungs when present; index 1 is the highlighted middle. */
+  plans?: ServicePlan[];
   features: string[];
   featured?: boolean;
 };
@@ -581,21 +594,39 @@ export type Service = {
 export const services: Service[] = [
   {
     tier: 'Landing Page',
-    price: '$250',
-    unit: 'starting',
+    price: 'Tsh 100K',
+    amount: 100000,
+    unit: 'standard build',
+    plans: [
+      { label: 'Starter', price: '95K' },
+      { label: 'Standard', price: '100K' },
+      { label: 'Pro', price: '150K' },
+    ],
     features: ['Single-page responsive site', 'Animations & polish', 'Contact form', '1 week delivery'],
   },
   {
     tier: 'Web App',
-    price: '$600',
-    unit: 'starting',
+    price: 'Tsh 400K',
+    amount: 400000,
+    unit: 'standard build',
+    plans: [
+      { label: 'Starter', price: '380K' },
+      { label: 'Standard', price: '400K' },
+      { label: 'Pro', price: '600K' },
+    ],
     features: ['React front-end', 'Django or FastAPI backend', 'Auth, dashboards & APIs', 'Deployment included'],
     featured: true,
   },
   {
     tier: 'Data & Analytics',
-    price: '$300',
-    unit: 'starting',
+    price: 'Tsh 250K',
+    amount: 250000,
+    unit: 'standard scope',
+    plans: [
+      { label: 'Starter', price: '235K' },
+      { label: 'Standard', price: '250K' },
+      { label: 'Pro', price: '375K' },
+    ],
     features: ['Data cleaning & wrangling', 'Exploratory analysis', 'Charts & dashboards', 'Baseline model + evaluation'],
   },
   {
@@ -605,3 +636,7 @@ export const services: Service[] = [
     features: ['React Native or Flutter', 'Python API behind it', 'Store-ready builds', 'Ongoing support'],
   },
 ];
+
+/** The caption under a price — priced tiers name the currency, quote-only ones don't. */
+export const serviceUnit = (s: Service) =>
+  s.amount ? `${CURRENCY_LABEL} · ${s.unit}` : s.unit;

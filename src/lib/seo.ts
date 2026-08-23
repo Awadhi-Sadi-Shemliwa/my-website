@@ -13,6 +13,7 @@ import {
   profile,
   projects,
   services,
+  CURRENCY,
   skills,
   capabilities,
   certifications,
@@ -191,12 +192,12 @@ const offerCatalog = () => ({
     '@type': 'Offer',
     name: s.tier,
     description: s.features.join(' · '),
-    ...(s.price.startsWith('$')
+    ...(s.amount
       ? {
           priceSpecification: {
             '@type': 'PriceSpecification',
-            price: s.price.replace('$', ''),
-            priceCurrency: 'USD',
+            price: String(s.amount),
+            priceCurrency: CURRENCY,
             valueAddedTaxIncluded: false,
             description: `${s.price} ${s.unit}`,
           },

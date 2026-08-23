@@ -21,11 +21,13 @@ import {
   education,
   certifications,
   services,
+  serviceUnit,
   passions,
   skills,
 } from '../../data/profile';
 import { sfx } from '../../lib/sound';
 import { Skills } from '@/components/ui/skills-showcase';
+import { PriceLadder, PriceSolo } from '@/components/ui/price-ladder';
 
 const stagger = {
   hidden: {},
@@ -336,8 +338,16 @@ export default function ZoneContent({ zone, accent }: { zone: ZoneId; accent: st
                   </span>
                 )}
                 <div className="text-[13px] font-medium text-white/70">{s.tier}</div>
-                <div className="my-1 font-display text-3xl font-bold text-white">{s.price}</div>
-                <div className="mb-4 text-[11px] uppercase tracking-wide text-white/40">{s.unit}</div>
+                <div className="my-1">
+                  {s.plans ? (
+                    <PriceLadder plans={s.plans} tone="overlay" accent={accent} />
+                  ) : (
+                    <PriceSolo price={s.price} tone="overlay" />
+                  )}
+                </div>
+                <div className="mb-4 text-[11px] uppercase tracking-wide text-white/40">
+                  {serviceUnit(s)}
+                </div>
                 <ul className="space-y-2">
                   {s.features.map((f) => (
                     <li key={f} className="flex items-start gap-2 text-[12px] text-white/65">

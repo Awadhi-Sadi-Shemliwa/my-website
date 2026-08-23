@@ -36,6 +36,7 @@ import {
   education,
   certifications,
   services,
+  serviceUnit,
   passions,
   skills,
   techStack,
@@ -50,6 +51,7 @@ import { BlurText } from '@/components/ui/blur-text';
 import { Skills } from '@/components/ui/skills-showcase';
 import { ShuffleGrid } from '@/components/ui/shuffle-grid';
 import { ProfileGlassCard } from '@/components/ui/profile-glass-card';
+import { PriceLadder, PriceSolo } from '@/components/ui/price-ladder';
 import BrandBackdrop from '../components/brand/BrandBackdrop';
 import ThemeToggle from '../components/ui/ThemeToggle';
 import MobileNav from '../components/ui/MobileNav';
@@ -799,8 +801,16 @@ export default function ShowcaseSite() {
                     </span>
                   )}
                   <div className="text-sm font-medium text-muted-foreground">{s.tier}</div>
-                  <div className="my-1 font-display text-4xl font-bold text-foreground">{s.price}</div>
-                  <div className="mb-5 text-[11px] uppercase tracking-wide text-muted-foreground/70">{s.unit}</div>
+                  <div className="my-1">
+                    {s.plans ? (
+                      <PriceLadder plans={s.plans} />
+                    ) : (
+                      <PriceSolo price={s.price} />
+                    )}
+                  </div>
+                  <div className="mb-5 text-[11px] uppercase tracking-wide text-muted-foreground/70">
+                    {serviceUnit(s)}
+                  </div>
                   <ul className="space-y-2.5">
                     {s.features.map((f) => (
                       <li key={f} className="flex items-start gap-2 text-[13px] text-muted-foreground">
