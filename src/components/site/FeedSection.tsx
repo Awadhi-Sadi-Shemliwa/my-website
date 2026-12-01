@@ -66,12 +66,13 @@ function ProjectFeedCard({ item, onPlay }: { item: FeedItem; onPlay: (i: FeedIte
         <p className="mt-2 text-[13px] leading-relaxed text-muted-foreground">{item.summary}</p>
 
         {item.result && (
-          <p className="neu-inset mt-4 line-clamp-4 rounded-2xl p-3 text-[12.5px] leading-relaxed text-foreground/85">
+          <div className="neu-inset mt-4 rounded-2xl px-3.5 py-3 text-[12.5px] leading-relaxed text-foreground/85">
             <span className="mr-1.5 font-mono text-[10px] font-bold uppercase tracking-wider" style={{ color: accent }}>
               Result
             </span>
-            {item.result.charAt(0).toUpperCase() + item.result.slice(1)}
-          </p>
+            {/* the clamp lives on an inner block with no padding, so a clipped fifth line can't peek out below it */}
+            <span className="line-clamp-5">{item.result.charAt(0).toUpperCase() + item.result.slice(1)}</span>
+          </div>
         )}
 
         <div className="mt-auto flex flex-wrap gap-2 pt-5">

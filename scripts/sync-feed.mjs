@@ -67,6 +67,18 @@ const stripMd = (s) =>
     .trim();
 const clip = (s, n) => (s.length <= n ? s : s.slice(0, n - 1).replace(/\s+\S*$/, '') + '…');
 
+/** Whole sentences only, up to ~n chars, so a card never ends mid-thought. */
+function clipSentences(s, n) {
+  // split after . ! ? only when a new sentence starts (space + capital), so "0.78" and "11th." stay whole
+  const parts = s.split(/(?<=[.!?])\s+(?=[A-Z])/).map((p, i, a) => (i < a.length - 1 ? p + ' ' : p));
+  let out = '';
+  for (const part of parts) {
+    if ((out + part).length > n && out) break;
+    out += part;
+  }
+  return clip(out.trim(), n + 60);
+}
+
 /** First real paragraph under an optional heading matcher. */
 function paragraphs(md) {
   return md
@@ -79,13 +91,13 @@ function pickResult(md) {
   const paras = paragraphs(md);
   // "**Result:** ..." line, as most of the project READMEs open with
   const bold = paras.find((p) => /^\*\*Result[^*]*\*\*/i.test(p));
-  if (bold) return clip(stripMd(bold).replace(/^Result:?\s*/i, ''), 230);
+  if (bold) return clipSentences(stripMd(bold).replace(/^Result:?\s*/i, ''), 200);
   // "## Headline result" section (the older projects)
   const idx = md.search(/^#{2,3}\s*headline result/im);
   if (idx >= 0) {
     const after = md.slice(idx).split('\n').slice(1).join('\n');
     const first = paragraphs(after)[0];
-    if (first) return clip(stripMd(first), 230);
+    if (first) return clipSentences(stripMd(first), 190);
   }
   return '';
 }
