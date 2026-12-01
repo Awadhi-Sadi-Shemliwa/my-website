@@ -31,7 +31,7 @@ export default function ThemeToggle({ className = '' }: { className?: string }) 
       onMouseEnter={() => sfx.hover()}
       aria-label={LABEL[setting]}
       title={LABEL[setting]}
-      className={`glass flex h-9 w-9 items-center justify-center rounded-full text-foreground/70 transition hover:text-foreground hover:shadow-glow ${className}`}
+      className={`btn-fx neu-sm flex h-9 w-9 items-center justify-center rounded-full text-foreground/80 ${className}`}
     >
       <Icon size={16} />
     </button>

@@ -7,13 +7,14 @@ import {
   Clock,
   Github,
   Instagram,
-  Sparkles,
+  Linkedin,
   MousePointerClick,
   Sun,
   Moon,
 } from 'lucide-react';
 import Globe from '../components/globe/Globe';
 import Counter from '../components/ui/Counter';
+import { XIcon } from '../components/ui/XIcon';
 import { useGame } from '../store/useGame';
 import { profile } from '../data/profile';
 import { useRepoCount } from '../lib/github';
@@ -29,7 +30,7 @@ const stat = (icon: JSX.Element, label: string, value: number, suffix = '') => (
 /** `repos` comes in live from GitHub, so the HUD is built per render rather
     than once at module scope. */
 const buildStats = (repos: number) => [
-  stat(<Briefcase size={16} />, 'Live Projects', profile.stats.projects, '+'),
+  stat(<Briefcase size={16} />, 'Projects', profile.stats.dsProjects + profile.stats.projects, ''),
   stat(<GitBranch size={16} />, 'Repositories', repos, ''),
   stat(<Award size={16} />, 'Certifications', profile.stats.certifications, ''),
   stat(<Clock size={16} />, 'Years Building', profile.stats.yearsExperience, ''),
@@ -122,7 +123,8 @@ export default function GlobeScene() {
             <div className="glass pointer-events-auto hidden items-center gap-2 rounded-full px-4 py-2 sm:flex">
               <span className="h-2 w-2 animate-pulse rounded-full bg-tz-green" />
               <span className="font-mono text-[11px] text-white/70">
-                {now.toLocaleTimeString('en-GB')} EAT
+                {/* the visitor's own clock and zone (BST, GMT+3, EST…), not a fixed one */}
+                {now.toLocaleTimeString('en-GB', { timeZoneName: 'short' })}
               </span>
             </div>
           </div>
@@ -136,12 +138,9 @@ export default function GlobeScene() {
             transition={{ delay: 0.15, duration: 0.7 }}
             className="mb-4"
           >
-            <div className="chip mb-3">
-              <Sparkles size={12} /> Interactive Portfolio · v1.0
-            </div>
             <h1 className="font-display text-xl font-semibold leading-[1.08] tracking-tight text-white sm:text-3xl lg:text-4xl">
-              The world of a <span className="shimmer-text">Tanzanian</span> associate data
-              scientist and full-stack developer.
+              The world of a <span className="shimmer-text">data scientist</span> and
+              full-stack developer, from Tanzania.
             </h1>
             <p className="mt-3 hidden max-w-sm text-sm leading-relaxed text-white/60 sm:block">
               Data cleaning, analysis and models — plus the React, Python, Django &amp; FastAPI
@@ -181,11 +180,14 @@ export default function GlobeScene() {
         >
           <div className="pointer-events-auto flex items-center gap-2">
             {[
-              { icon: <Github size={16} />, url: profile.contacts.github },
-              { icon: <Instagram size={16} />, url: profile.contacts.instagram },
+              { icon: <Github size={16} />, url: profile.contacts.github, label: 'GitHub' },
+              { icon: <Linkedin size={16} />, url: profile.contacts.linkedin, label: 'LinkedIn' },
+              { icon: <XIcon size={15} />, url: profile.contacts.x, label: 'X' },
+              { icon: <Instagram size={16} />, url: profile.contacts.instagram, label: 'Instagram' },
             ].map((s, i) => (
               <a
                 key={i}
+                aria-label={s.label}
                 href={s.url}
                 target="_blank"
                 rel="noreferrer"
@@ -200,7 +202,7 @@ export default function GlobeScene() {
           <button
             onClick={enter}
             onMouseEnter={() => sfx.hover()}
-            className="pointer-events-auto group flex items-center gap-2 rounded-full bg-white px-4 py-2.5 text-[13px] font-semibold text-ink transition hover:scale-[1.03] hover:shadow-glow active:scale-95 sm:px-5 sm:py-3 sm:text-sm"
+            className="pointer-events-auto group mr-12 flex items-center gap-2 rounded-full bg-white px-4 py-2.5 sm:mr-14 text-[13px] font-semibold text-ink transition hover:scale-[1.03] hover:shadow-glow active:scale-95 sm:px-5 sm:py-3 sm:text-sm"
           >
             <MousePointerClick size={16} className="transition group-hover:rotate-12" />
             Begin the journey

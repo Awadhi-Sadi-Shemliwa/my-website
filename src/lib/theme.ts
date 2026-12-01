@@ -6,7 +6,8 @@ export type ThemeSetting = 'light' | 'dark' | 'system';
 export type Theme = 'light' | 'dark';
 
 const STORAGE_KEY = 'awadhi-theme';
-const THEME_COLOR: Record<Theme, string> = { dark: '#05070d', light: '#f4f7fc' };
+const THEME_COLOR: Record<Theme, string> = { dark: '#1d1a16', light: '#ece3d6' };
+const NIGHT_COLOR = '#05070d';
 
 const media = () =>
   typeof window === 'undefined' ? null : window.matchMedia('(prefers-color-scheme: dark)');
@@ -26,14 +27,16 @@ export function resolve(setting: ThemeSetting): Theme {
 }
 
 /** Paints the theme onto <html> — the class Tailwind's `darkMode: ['class']` keys off. */
-export function applyTheme(theme: Theme) {
+export function applyTheme(theme: Theme, night = false) {
   const root = document.documentElement;
   root.classList.toggle('dark', theme === 'dark');
   root.classList.toggle('light', theme === 'light');
+  // `cream` is the portfolio page's warm palette; the night scenes opt out.
+  root.classList.toggle('cream', !night);
   root.style.colorScheme = theme;
   document
     .querySelector('meta[name="theme-color"]')
-    ?.setAttribute('content', THEME_COLOR[theme]);
+    ?.setAttribute('content', night ? NIGHT_COLOR : THEME_COLOR[theme]);
 }
 
 /**
@@ -80,7 +83,7 @@ export function useTheme() {
  */
 export function useForceTheme(theme: Theme) {
   useEffect(() => {
-    applyTheme(theme);
+    applyTheme(theme, true);
     return () => applyTheme(resolve(readSetting()));
   }, [theme]);
 }

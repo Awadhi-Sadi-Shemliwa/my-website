@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { Gamepad2, Globe2, Mail, X } from 'lucide-react';
+import { Download, Gamepad2, Globe2, Mail, X } from 'lucide-react';
 import { profile } from '../../data/profile';
 import { sfx } from '../../lib/sound';
 import ThemeToggle from './ThemeToggle';
@@ -41,7 +41,7 @@ export default function MobileNav({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
-          className="glass-strong fixed inset-0 z-[90] flex flex-col overflow-y-auto lg:hidden"
+          className="glass-strong fixed inset-0 z-[90] flex flex-col overflow-y-auto md:hidden"
         >
           <div className="flex items-center justify-between px-4 py-3">
             <div className="flex items-center gap-2">
@@ -69,9 +69,9 @@ export default function MobileNav({
                 key={n.id}
                 initial={{ opacity: 0, x: -14 }}
                 animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 0.04 * i, duration: 0.3 }}
+                transition={{ delay: 0.02 * i, duration: 0.18 }}
                 onClick={pick(() => onNavigate(n.id))}
-                className="rounded-2xl px-4 py-3.5 text-left font-display text-2xl font-semibold text-foreground/85 transition hover:bg-muted hover:text-foreground"
+                className="rounded-2xl px-4 py-3.5 text-left font-display text-2xl font-semibold text-foreground/85 transition hover:bg-muted hover:text-foreground active:scale-[0.98]"
               >
                 {n.label}
               </motion.button>
@@ -97,6 +97,15 @@ export default function MobileNav({
               className="flex w-full items-center justify-center gap-2 rounded-full bg-primary px-4 py-3 text-sm font-semibold text-primary-foreground"
             >
               <Mail size={16} /> Let's talk
+            </a>
+            <a
+              href="/Awadhi-Shemliwa-CV.pdf"
+              target="_blank"
+              rel="noreferrer"
+              onClick={onClose}
+              className="neu-sm flex w-full items-center justify-center gap-2 rounded-full px-4 py-3 text-sm font-semibold text-foreground"
+            >
+              <Download size={16} /> Download CV
             </a>
             <p className="pt-2 text-center text-[10px] uppercase tracking-[0.25em] text-muted-foreground/70">
               an example of my ability to vibecode

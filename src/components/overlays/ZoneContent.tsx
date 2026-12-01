@@ -8,6 +8,7 @@ import {
   Mail,
   Phone,
   Github,
+  Linkedin,
   Check,
   Star,
   Gamepad2,
@@ -22,9 +23,10 @@ import {
   certifications,
   services,
   serviceUnit,
-  passions,
+  zonePassions,
   skills,
 } from '../../data/profile';
+import { XIcon } from '../ui/XIcon';
 import { sfx } from '../../lib/sound';
 import { Skills } from '@/components/ui/skills-showcase';
 import { PriceLadder, PriceSolo } from '@/components/ui/price-ladder';
@@ -47,7 +49,9 @@ function Grid({ children }: { children: React.ReactNode }) {
 }
 
 function passion(id: string) {
-  return passions.find((p) => p.id === id)!;
+  const found = zonePassions.find((p) => p.id === id);
+  // never let a missing id take the whole game down
+  return found ?? { id, label: id, emoji: '✨', blurb: '' };
 }
 
 export default function ZoneContent({ zone, accent }: { zone: ZoneId; accent: string }) {
@@ -181,7 +185,7 @@ export default function ZoneContent({ zone, accent }: { zone: ZoneId; accent: st
       return (
         <div className="space-y-4">
           <p className="text-sm leading-relaxed text-white/65">
-            Two feeds: the personal one, and the one for the product he built.
+            Where I post: the personal feed, the product feed, LinkedIn, X and GitHub.
           </p>
           <a
             href={profile.contacts.instagram}
@@ -211,6 +215,38 @@ export default function ZoneContent({ zone, accent }: { zone: ZoneId; accent: st
               <div>
                 <div className="font-display text-lg font-semibold text-white">@pesalens</div>
                 <div className="text-[13px] text-white/55">{pl.blurb}</div>
+              </div>
+            </div>
+            <ExternalLink size={18} className="text-white/40 transition group-hover:text-white" />
+          </a>
+          <a
+            href={profile.contacts.linkedin}
+            target="_blank"
+            rel="noreferrer"
+            onMouseEnter={() => sfx.hover()}
+            className="group flex items-center justify-between rounded-2xl border border-white/10 bg-gradient-to-r from-tz-blue/15 to-transparent p-5 transition hover:-translate-y-0.5"
+          >
+            <div className="flex items-center gap-4">
+              <Linkedin size={30} className="text-tz-blue" />
+              <div>
+                <div className="font-display text-lg font-semibold text-white">LinkedIn</div>
+                <div className="text-[13px] text-white/55">Every project, written up in plain English.</div>
+              </div>
+            </div>
+            <ExternalLink size={18} className="text-white/40 transition group-hover:text-white" />
+          </a>
+          <a
+            href={profile.contacts.x}
+            target="_blank"
+            rel="noreferrer"
+            onMouseEnter={() => sfx.hover()}
+            className="group flex items-center justify-between rounded-2xl border border-white/10 bg-gradient-to-r from-white/10 to-transparent p-5 transition hover:-translate-y-0.5"
+          >
+            <div className="flex items-center gap-4">
+              <XIcon size={28} className="text-white/80" />
+              <div>
+                <div className="font-display text-lg font-semibold text-white">X</div>
+                <div className="text-[13px] text-white/55">@awadhi_sadi12</div>
               </div>
             </div>
             <ExternalLink size={18} className="text-white/40 transition group-hover:text-white" />
@@ -380,7 +416,9 @@ export default function ZoneContent({ zone, accent }: { zone: ZoneId; accent: st
             {[
               { icon: <Mail size={18} />, label: profile.contacts.email, url: `mailto:${profile.contacts.email}` },
               { icon: <Phone size={18} />, label: profile.contacts.phone, url: `tel:${profile.contacts.phone.replace(/\s/g, '')}` },
+              { icon: <Linkedin size={18} />, label: 'LinkedIn', url: profile.contacts.linkedin },
               { icon: <Github size={18} />, label: 'GitHub', url: profile.contacts.github },
+              { icon: <XIcon size={17} />, label: '@awadhi_sadi12', url: profile.contacts.x },
               { icon: <Instagram size={18} />, label: '@its_awadhi123', url: profile.contacts.instagram },
               { icon: <Instagram size={18} />, label: '@pesalens', url: profile.contacts.pesalensInstagram },
             ].map((c) => (

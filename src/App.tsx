@@ -5,11 +5,14 @@ import { setMuted } from './lib/sound';
 import { useRouteSeo } from './lib/useSeo';
 
 import BootLoader from './scenes/BootLoader';
+// The landing page is in the main bundle on purpose: no lazy chunk, no loader,
+// first paint is the real page. Only the heavy 3D routes are split off.
+import ShowcaseSite from './scenes/ShowcaseSite';
 import SoundToggle from './components/ui/SoundToggle';
+import HomeButton from './components/ui/HomeButton';
 
 // Heavy scenes are code-split so the landing page paints instantly while
 // three.js / the world stream in only for the visitors who ask for them.
-const ShowcaseSite = lazy(() => import('./scenes/ShowcaseSite'));
 const SimulatorFlow = lazy(() => import('./scenes/SimulatorFlow'));
 const GameWorld = lazy(() => import('./scenes/GameWorld'));
 
@@ -69,6 +72,8 @@ export default function App() {
 
       {/* Global sound toggle — only the cinematic routes make noise */}
       {cinematic && <SoundToggle />}
+      {/* One-click exit back to / from anywhere in the simulator or game */}
+      {cinematic && <HomeButton />}
     </div>
   );
 }

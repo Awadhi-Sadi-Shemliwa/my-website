@@ -116,25 +116,32 @@ method; either approach works, and an empty constant emits nothing.
 
 ## The CV
 
-`public/Awadhi-Shemliwa-CV.pdf` is **generated, not hand-written**. The CV and
-the site used to drift apart — different job titles, a different certification,
-a different GPA, and a current employer that appeared on one but not the other.
+`public/Awadhi-Shemliwa-CV.pdf` is the hand-made CV (the one in the repo root
+as `Awadhi_Shemliwa_CV_Data.pdf`). To update it, export the new PDF and replace
+that file, keeping the filename: it is in `sitemap.xml` and linked from the hero,
+nav and contact section. (The old generator script was retired.)
 
-```
-python scripts/cv/make-cv.py
-```
+## Projects & LinkedIn feed
 
-The script reads `src/data/profile.ts` through Node's type stripping, so role,
-experience, projects, education and certification all come from the same place
-the site renders from. Two things live only in the script, with a comment saying
-why: the earlier roles a full CV carries but the portfolio does not (Actuarial &
-Risk Consulting, Softnet), and the skills groupings.
+The data-science projects come from the GitHub repos `FINANCE`, `F1`, `FOOTBALL`
+and `AIRLINES` (list in `scripts/sync-feed.mjs`). Every project folder with a
+`README.md` becomes a card: title and summary from the repo README table, the
+film from `video/*.mp4`, thumbnail from `video/poster.jpg` or the first figure,
+the walkthrough/notebook links, and the LinkedIn text from `LinkedIn_post.md`.
 
-Project cards carry a `cvLine` alongside `blurb` — the site writes in the third
-person, a CV does not, so each project has both.
+- `src/data/feed.json` is the committed snapshot — the page renders it instantly.
+- `.github/workflows/sync-feed.yml` refreshes it daily (and on demand via *Run
+  workflow*); a changed file triggers a redeploy.
+- In the browser, `src/lib/feed.ts` also checks the repos once every 6h and adds a
+  "New" card for any folder newer than the snapshot.
+- Run it locally: `node scripts/sync-feed.mjs`.
+- LinkedIn has no free feed for personal posts, so to point a card at its exact
+  post, add the URL to `src/data/linkedin.ts`; otherwise it links to your activity page.
 
-Edit `profile.ts`, re-run the script, and commit the regenerated PDF. Keep the
-filename: it is in `sitemap.xml` and linked from the hero and the Hire Desk zone.
+## Photo & screenshots
+
+- Profile photo: save it as `public/me.webp` (square, ~600px). Until then an "AS" monogram shows.
+- Site screenshots: `public/projects/*.webp`, captured at the top of each live site.
 
 ## Customize
 

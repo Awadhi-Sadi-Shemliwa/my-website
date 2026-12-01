@@ -5,8 +5,14 @@
 export const profile = {
   name: 'Awadhi Shemliwa',
   fullName: 'Awadhi Sadi Shemliwa',
-  role: 'Associate Data Scientist · Full-Stack Developer',
-  tagline: 'I build the product — and read the data behind it.',
+  role: 'MSc Data Science Student · Associate Data Scientist · Full-Stack Developer',
+  /** One line under the name. */
+  tagline: 'I clean real-world data, model it honestly, and build the product on top.',
+  /** The ask — shown as a status chip in the hero. */
+  seeking: 'Seeking a 2027–28 Data Science / ML placement',
+  /** Where he is today (the CV and LinkedIn say London). `location` below stays
+      Dar es Salaam on purpose — it is the beacon the simulator's globe lands on. */
+  base: 'London, United Kingdom',
   location: {
     city: 'Dar es Salaam',
     region: 'Coastal Tanzania',
@@ -18,14 +24,20 @@ export const profile = {
   },
   /** Where Awadhi works today. */
   current: {
-    company: 'Subcode Africa',
+    company: 'SubCode Software',
     team: 'Binary Labs',
     title: 'Frontend Developer',
-    focus: 'Shipping product UI by day, going deeper into data science by night.',
+    focus: 'Part-time, remote — React and TypeScript front-ends on Python services.',
+  },
+  /** The degree he is studying for. */
+  studying: {
+    degree: 'MSc Data Science with Placement',
+    school: "City St George's, University of London",
+    period: 'Sep 2026 — Oct 2028 (expected)',
   },
   contacts: {
     email: 'awadhishemliwa@gmail.com',
-    phone: '+255 783 061 555',
+    phone: '+44 7508 722571',
     /**
      * The site's own origin — NOT a contact link to display (linking the site
      * to itself is pointless, which is why it is no longer in the contact
@@ -36,6 +48,8 @@ export const profile = {
      */
     website: 'https://awadhishemliwa.abrdns.com',
     github: 'https://github.com/Awadhi-Sadi-Shemliwa',
+    linkedin: 'https://www.linkedin.com/in/awadhi-shemliwa/',
+    x: 'https://x.com/awadhi_sadi12',
     instagram: 'https://www.instagram.com/its_awadhi123/',
     /** PesaLens' own channel — the product Awadhi builds and runs. */
     pesalensInstagram: 'https://www.instagram.com/pesalens/',
@@ -43,7 +57,9 @@ export const profile = {
   // Headline dashboard stats
   stats: {
     projects: 8,
-    repos: 11,
+    /** Data-science projects (kept in step with src/data/feed.json by the UI). */
+    dsProjects: 9,
+    repos: 19,
     certifications: 1,
     yearsExperience: 3,
     clients: 5,
@@ -187,11 +203,11 @@ export type Role = {
 
 export const experience: Role[] = [
   {
-    company: 'Subcode Africa — Binary Labs',
+    company: 'SubCode Software (Binary Labs)',
     title: 'Frontend Developer',
-    period: 'Present',
+    period: 'May 2026 — present',
     detail:
-      'Building product interfaces inside Binary Labs, Subcode Africa\'s engineering arm — React front-ends against Python services, with a growing hand in the data work behind them.',
+      'Part-time, remote. Building product interfaces in Binary Labs, SubCode’s engineering arm: React and TypeScript front-ends on top of Python services, with a growing role in the data work behind them.',
     current: true,
   },
   {
@@ -199,14 +215,28 @@ export const experience: Role[] = [
     title: 'Founder · Data & Full-Stack',
     period: '2025 — present',
     detail:
-      'Designed, built and shipped a financial-intelligence product end to end: the parsing and cleaning pipeline, the analysis layer, the API and the interface.',
+      'Built a parsing pipeline for statements from five Tanzanian providers (CRDB, NMB, NBC, M-Pesa, Airtel), designed the cleaning and categorisation layer, and shipped the full product: pipeline, analysis layer, API and interface.',
   },
   {
     company: 'Freelance · Dar es Salaam',
     title: 'Data Scientist & Full-Stack Developer',
     period: '2023 — present',
     detail:
-      'Websites and web apps for Tanzanian companies and communities — SHEHITA, SHEDA GS, Python Tanzania, PyCon, PyData and Django Girls.',
+      'Websites and internal systems for Tanzanian companies and communities: SHEHITA, SHEDA GS, Python Tanzania, PyCon Tanzania, PyData Tanzania and Django Girls TZ.',
+  },
+  {
+    company: 'Actuarial & Risk Consulting',
+    title: 'Data Analysis Support',
+    period: 'Oct 2024 — Oct 2025',
+    detail:
+      'Processed and cleaned insurance datasets for actuarial and business risk assessments, and produced analytical reports that fed into risk evaluation decisions.',
+  },
+  {
+    company: 'Softnet Tanzania',
+    title: 'Software Developer',
+    period: '2023 — 2024',
+    detail:
+      'Built data-driven React front-end components integrated with APIs, and supported debugging and performance work.',
   },
 ];
 
@@ -462,15 +492,21 @@ export const clients: Client[] = [
 export type Achievement = { title: string; detail: string; year: string };
 
 export const achievements: Achievement[] = [
+  { title: 'Started the MSc in Data Science', detail: "City St George's, University of London — placement-year route, finance and investment focus.", year: '2026' },
+  { title: 'Published 9 data-science projects', detail: 'Finance, Formula 1, football and aviation: notebooks, interactive walkthroughs and films on GitHub.', year: '2026' },
   { title: 'Certified Associate Data Scientist', detail: 'DataCamp certification — Python, data manipulation, exploratory analysis, statistics and machine learning.', year: '2025' },
-  { title: 'Frontend Developer at Subcode Africa', detail: 'Building product UI inside Binary Labs, Subcode Africa\'s engineering arm.', year: 'Present' },
   { title: 'Shipped PesaLens', detail: 'A full data pipeline and product — statements in, financial clarity out.', year: '2025' },
   { title: 'Shipped 8 live sites', detail: 'Real clients and national tech communities across Tanzania.', year: '2025' },
-  { title: 'Division I — Advanced Level', detail: 'PCM at Shamsiye Sec. & High School (1.7 points).', year: '2022' },
-  { title: 'Division I — Ordinary Level', detail: 'Strong 1.10 points performance.', year: '2019' },
+  { title: 'BSc Computer Science, UDSM', detail: 'Cumulative GPA 3.4.', year: '2025' },
 ];
 
 export const education = [
+  {
+    school: "City St George's, University of London",
+    degree: 'MSc Data Science with Placement',
+    period: 'Sep 2026 — Oct 2028 (expected)',
+    note: 'Two-year programme including a placement year · final project in finance and investment',
+  },
   {
     school: 'University of Dar es Salaam',
     degree: 'BSc Computer Science',
@@ -482,12 +518,6 @@ export const education = [
     degree: 'A-Level — PCM (Physics, Chemistry, Math)',
     period: '2020 — 2022',
     note: 'Division I · 1.7 points',
-  },
-  {
-    school: 'Shamsiye Sec. & High School',
-    degree: 'O-Level',
-    period: '2016 — 2019',
-    note: 'Division I · 1.10 points',
   },
 ];
 
@@ -529,38 +559,61 @@ export type Passion = {
 
 export const passions: Passion[] = [
   {
+    id: 'finance',
+    label: 'Finance & investment',
+    emoji: '📈',
+    blurb: 'The main interest, and the focus of my MSc final project. PesaLens is where it started; the CAPE and credit-default projects are where it goes next.',
+  },
+  {
+    id: 'f1',
+    label: 'Formula 1',
+    emoji: '🏎️',
+    blurb: 'Sim racing on F1 25 and F1 26 (Zandvoort in 1:13 on a controller), and three F1 data projects.',
+  },
+  {
+    id: 'football',
+    label: 'Football',
+    emoji: '⚽',
+    blurb: 'Ranked Elite in EA FC from FC 24 to FC 26, and the subject of two data projects.',
+  },
+  {
+    id: 'aviation',
+    label: 'Aviation',
+    emoji: '✈️',
+    blurb: 'Once wanted to be a pilot. Now looking at the data decisions behind the next decade of aviation.',
+  },
+];
+
+/** The blurbs the game's zones (Design Studio, Gaming, Football, The Feed) read by id.
+    Kept separate from `passions` above, which is the short list the main page shows —
+    the game looks these up by id, so every id it asks for must exist here. */
+export const zonePassions: Passion[] = [
+  {
     id: 'pesalens',
     label: 'PesaLens',
     emoji: '📊',
     blurb:
-      'Where the two halves meet. Awadhi cleans and models the transaction data, then builds the product that shows people what it means — and runs the channel that puts it in front of Tanzania.',
+      'Where the two halves meet. I clean and model the transaction data, then build the product that shows people what it means.',
     link: { label: '@pesalens on Instagram', url: 'https://www.instagram.com/pesalens/' },
-  },
-  {
-    id: 'datascience',
-    label: 'Data Science',
-    emoji: '🧮',
-    blurb:
-      'The direction he is actively pulling toward — cleaning real datasets, running train/test splits and turning the output into visuals people can actually read.',
   },
   {
     id: 'instagram',
     label: 'Instagram',
     emoji: '📸',
-    blurb: 'The personal feed — life in Dar es Salaam, football, and what he is building this week.',
+    blurb: 'The personal feed: life, football, and what I am building this week.',
     link: { label: '@its_awadhi123', url: 'https://www.instagram.com/its_awadhi123/' },
   },
   {
     id: 'football',
     label: 'Football / FC',
     emoji: '⚽',
-    blurb: 'Die-hard football fan. The beautiful game shapes how I think about teamwork, tempo and the long game.',
+    blurb: 'Die-hard football fan, ranked Elite in EA FC from FC 24 to FC 26. The beautiful game shapes how I think about teamwork, tempo and the long game.',
   },
   {
     id: 'gaming',
-    label: 'EA FC / FIFA',
+    label: 'EA FC & F1 sim racing',
     emoji: '🎮',
-    blurb: 'Gamer since FIFA 13, competitive on FIFA 23 Ultimate Team online. Reflexes, strategy and a lot of late nights.',
+    blurb: 'Sim racing on F1 25 and F1 26 (Zandvoort in 1:13 on a controller) and Elite in EA FC. Reflexes, strategy and a lot of late nights.',
   },
   {
     id: 'design',
@@ -568,6 +621,14 @@ export const passions: Passion[] = [
     emoji: '🎨',
     blurb: 'Passionate about UI/UX, motion and brand. I sweat the pixels so the product feels alive.',
   },
+];
+
+/** Skills as the CV groups them — what the About section shows. */
+export const skillGroups: { label: string; items: string[] }[] = [
+  { label: 'Data & ML', items: ['Python', 'pandas', 'NumPy', 'scikit-learn', 'SQL', 'Jupyter', 'matplotlib / seaborn', 'Plotly', 'Power BI'] },
+  { label: 'Backend', items: ['Django', 'Django REST Framework', 'FastAPI', 'Node.js / Express', 'PostgreSQL', 'Supabase', 'REST API design'] },
+  { label: 'Frontend', items: ['React', 'TypeScript', 'JavaScript', 'HTML5 / CSS3', 'Tailwind CSS', 'Vite', 'Framer Motion / GSAP'] },
+  { label: 'AI & Tools', items: ['AI-assisted development (Claude Code)', 'React Native', 'Flutter', 'Git & GitHub', 'Netlify / Railway', 'Figma', 'Linux'] },
 ];
 
 /** ISO 4217 code for every price below — Tanzanian Shilling. */

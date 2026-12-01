@@ -25,7 +25,7 @@ export const SITE_URL = profile.contacts.website.replace(/\/$/, '');
 export const SITE_NAME = 'Awadhi Zone';
 export const OG_IMAGE = `${SITE_URL}/og-image.png`;
 export const OG_IMAGE_ALT =
-  'Awadhi Sadi Shemliwa — associate data scientist and full-stack developer, Dar es Salaam, Tanzania';
+  'Awadhi Sadi Shemliwa — MSc Data Science student and associate data scientist, London';
 export const LOCALE = 'en_US';
 
 /**
@@ -54,9 +54,9 @@ export const ROUTES: RouteSeo[] = [
   {
     path: '/',
     title:
-      'Awadhi Shemliwa — Associate Data Scientist & Full-Stack Developer in Dar es Salaam, Tanzania',
+      'Awadhi Shemliwa — MSc Data Science Student & Associate Data Scientist (London)',
     description:
-      'Awadhi Sadi Shemliwa is a DataCamp-certified Associate Data Scientist and full-stack developer in Dar es Salaam, Tanzania. Data cleaning, exploratory analysis, statistics and machine learning — plus React, Python, Django, FastAPI and AI-integrated web, mobile and data products.',
+      'Awadhi Sadi Shemliwa is an MSc Data Science student at City St George’s, University of London, a DataCamp-certified Associate Data Scientist and full-stack developer, seeking a 2027–28 data science / ML placement. Nine data-science projects across finance, Formula 1, football and aviation, plus PesaLens.',
     ogType: 'profile',
     changefreq: 'weekly',
     priority: '1.0',
@@ -106,7 +106,7 @@ const person = () => ({
   image: OG_IMAGE,
   email: `mailto:${profile.contacts.email}`,
   telephone: profile.contacts.phone,
-  jobTitle: ['Associate Data Scientist', 'Data Scientist', 'Full-Stack Developer'],
+  jobTitle: ['MSc Data Science Student', 'Associate Data Scientist', 'Full-Stack Developer'],
   description: ROUTES[0].description,
   nationality: { '@type': 'Country', name: profile.location.country },
   address: {
@@ -135,6 +135,8 @@ const person = () => ({
   ),
   knowsLanguage: ['en', 'sw'],
   sameAs: [
+    profile.contacts.linkedin,
+    profile.contacts.x,
     profile.contacts.github,
     profile.contacts.instagram,
     profile.contacts.pesalensInstagram,

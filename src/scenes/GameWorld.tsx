@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowLeft } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useGame, type ZoneId } from '../store/useGame';
 import { useForceTheme } from '../lib/theme';
@@ -433,17 +432,6 @@ export default function GameWorld() {
       </div>
 
       {/* ===== HUD ===== */}
-      <button
-        onClick={() => {
-          sfx.click();
-          navigate('/');
-        }}
-        onMouseEnter={() => sfx.hover()}
-        className="glass absolute left-3 top-3 z-[60] flex items-center gap-2 rounded-full px-3 py-2 text-xs font-medium text-white/90 transition hover:text-white hover:shadow-glow sm:left-4 sm:top-4 sm:px-4 sm:text-sm"
-      >
-        <ArrowLeft size={16} /> Portfolio
-      </button>
-
       <Minimap playerX={mapX} visited={visited} onJump={jumpTo} />
 
       {allVisited && (

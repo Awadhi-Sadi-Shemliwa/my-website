@@ -23,10 +23,11 @@
           if (location.pathname !== '/') theme = 'dark';
           var root = document.documentElement;
           root.classList.add(theme);
+          if (location.pathname === '/') root.classList.add('cream');
           root.style.colorScheme = theme;
           document
             .querySelector('meta[name="theme-color"]')
-            .setAttribute('content', theme === 'dark' ? '#05070d' : '#f4f7fc');
+            .setAttribute('content', theme === 'dark' ? (location.pathname === '/' ? '#1d1a16' : '#05070d') : '#ece3d6');
         } catch (e) {
           document.documentElement.classList.add('dark');
         }
@@ -49,13 +50,7 @@
     <meta name="author" content="Awadhi Sadi Shemliwa" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="https://fonts.cdnfonts.com/css/clash-display" />
+    <link rel="preload" href="/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
   </head>
   <body>
     <div id="root"></div>

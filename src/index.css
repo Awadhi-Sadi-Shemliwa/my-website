@@ -1,3 +1,22 @@
+/* Self-hosted, latin subset, same-origin: no third-party font hop on the
+   critical path. font-display: swap paints text immediately in the fallback. */
+@font-face {
+  font-family: 'Space Grotesk Variable';
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url('/fonts/space-grotesk-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/fonts/jetbrains-mono-latin-400.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+2000-206F, U+20AC, U+2122, U+2190-2193, U+2212;
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -12,81 +31,83 @@
 :root {
   color-scheme: light;
 
-  --background: 214 44% 97%;
-  --foreground: 222 47% 11%;
-  --card: 0 0% 100%;
-  --card-foreground: 222 47% 11%;
-  --popover: 0 0% 100%;
-  --popover-foreground: 222 47% 11%;
-  --primary: 131 72% 31%; /* TZ green, darkened for contrast on white */
-  --primary-foreground: 0 0% 100%;
-  --secondary: 216 30% 93%;
-  --secondary-foreground: 222 47% 14%;
-  --muted: 216 28% 93%;
-  --muted-foreground: 220 14% 38%;
-  --accent: 196 100% 30%; /* TZ blue, darkened for contrast on white */
-  --accent-foreground: 0 0% 100%;
-  --destructive: 0 72% 45%;
+  /* ---- LIGHT: warm cream, like a sheet of good paper ---- */
+  --background: 36 34% 90%;
+  --foreground: 28 32% 13%;
+  --card: 38 40% 93%;
+  --card-foreground: 28 32% 13%;
+  --popover: 38 40% 93%;
+  --popover-foreground: 28 32% 13%;
+  --primary: 139 58% 26%; /* green, deepened for contrast on cream */
+  --primary-foreground: 40 60% 96%;
+  --secondary: 36 28% 85%;
+  --secondary-foreground: 28 32% 14%;
+  --muted: 36 26% 85%;
+  --muted-foreground: 28 18% 30%;
+  --accent: 27 66% 34%; /* copper */
+  --accent-foreground: 40 60% 96%;
+  --destructive: 0 72% 40%;
   --destructive-foreground: 0 0% 100%;
-  --border: 218 24% 87%;
-  --input: 218 24% 87%;
-  --ring: 43 92% 42%; /* TZ yellow, darkened so focus rings are visible */
+  --border: 33 24% 78%;
+  --input: 33 24% 78%;
+  --ring: 27 70% 40%;
   --radius: 0.85rem;
 
-  /* flag accents, deepened so they read as text/icons on a pale ground */
-  --tz-green-rgb: 21 128 45;
-  --tz-yellow-rgb: 161 118 0;
-  --tz-blue-rgb: 0 105 140;
-  --glow-rgb: 0 118 158;
-  /* same, as hexes, for inline styles */
-  --tz-green: #15802d;
-  --tz-yellow: #a17600;
-  --tz-blue: #00698c;
+  --tz-green-rgb: 21 120 45;
+  --tz-yellow-rgb: 150 108 0;
+  --tz-blue-rgb: 24 102 140;
+  --glow-rgb: 176 98 36;
+  --tz-green: #15782d;
+  --tz-yellow: #966c00;
+  --tz-blue: #18668c;
 
-  /* the giant hero name — deeper shades so they hold up on a light ground */
-  --name-green: #12842a;
-  --name-blue: #00719b;
+  --name-green: #14702a;
+  --name-blue: #9a5a22;
 
-  /* --- themed surfaces consumed by the component classes below --- */
-  --glass-bg: 255 255 255 / 0.72;
-  --glass-border: 30 45 80 / 0.12;
-  --glass-inset: 255 255 255 / 0.9;
-  --glass-shadow: 20 32 60 / 0.14;
-  --glass-strong-bg: 255 255 255 / 0.9;
-  --glass-strong-border: 30 45 80 / 0.14;
+  /* glass: frosted cream, only for things that float */
+  --glass-bg: 248 241 228 / 0.62;
+  --glass-border: 120 90 50 / 0.16;
+  --glass-inset: 255 255 255 / 0.7;
+  --glass-shadow: 90 66 30 / 0.22;
+  --glass-strong-bg: 248 241 228 / 0.92;
+  --glass-strong-border: 120 90 50 / 0.18;
 
-  --hairline: 30 45 80 / 0.12;
+  --hairline: 120 90 50 / 0.16;
 
-  --bento-from: 255 255 255 / 0.88;
-  --bento-to: 244 247 252 / 0.8;
-  --bento-border: 30 45 80 / 0.11;
-  --bento-wash: 0 163 221 / 0.07;
-  --bento-inset: 255 255 255 / 0.9;
-  --bento-shadow: 20 32 60 / 0.12;
+  /* neumorphism: soft extrusion from a single surface colour */
+  --neu-bg: 236 227 214;
+  --neu-hi: 255 252 245 / 0.95;
+  --neu-lo: 128 100 62 / 0.30;
 
-  --chip-bg: 0 123 168 / 0.09;
-  --chip-border: 0 123 168 / 0.24;
-  --chip-fg: #0b5c7d;
+  --bento-from: 242 234 220 / 1;
+  --bento-to: 236 227 214 / 1;
+  --bento-border: 120 90 50 / 0.14;
+  --bento-wash: 176 98 36 / 0.06;
+  --bento-inset: 255 255 255 / 0.7;
+  --bento-shadow: 90 66 30 / 0.20;
 
-  --glow-shadow: 0 123 168 / 0.22;
-  --grid-line: 30 60 120 / 0.06;
-  --scan-line: 30 45 80 / 0.03;
-  --vignette-stop: 20 32 60 / 0.10;
-  --scroll-thumb: 30 60 120 / 0.28;
-  --selection: 0 163 221 / 0.22;
+  --chip-bg: 176 98 36 / 0.10;
+  --chip-border: 176 98 36 / 0.26;
+  --chip-fg: #7a3f12;
 
-  --aurora-1: 30 181 58 / 0.16;
-  --aurora-2: 0 163 221 / 0.15;
-  --aurora-3: 46 197 255 / 0.12;
-  --aurora-4: 252 209 22 / 0.10;
+  --glow-shadow: 176 98 36 / 0.30;
+  --grid-line: 120 90 50 / 0.06;
+  --scan-line: 120 90 50 / 0.03;
+  --vignette-stop: 90 66 30 / 0.10;
+  --scroll-thumb: 120 90 50 / 0.35;
+  --selection: 176 98 36 / 0.25;
 
-  --shimmer-from: #0b7fa8;
-  --shimmer-mid: #12842a;
+  --aurora-1: 21 120 45 / 0.10;
+  --aurora-2: 176 98 36 / 0.12;
+  --aurora-3: 214 160 90 / 0.14;
+  --aurora-4: 252 209 22 / 0.08;
+
+  --shimmer-from: #9a5a22;
+  --shimmer-mid: #14702a;
 
   --watermark-opacity: 0.022;
   --watermark-logo-opacity: 0.05;
 
-  /* the logo mark is near-white artwork — flip it dark on a pale ground */
   --logo-filter: invert(1) brightness(0.28);
 }
 
@@ -166,6 +187,78 @@
   --logo-filter: brightness(1); /* no-op: keeps it composable in filter lists */
 }
 
+
+/* ---- DARK, portfolio page only: "darkish whitish" — warm charcoal with cream
+   ink. Scoped with .cream so the simulator / game night scenes keep the navy. */
+.dark.cream {
+  --background: 34 15% 10%;
+  --foreground: 38 42% 91%;
+  --card: 34 14% 13%;
+  --card-foreground: 38 42% 91%;
+  --popover: 34 14% 13%;
+  --popover-foreground: 38 42% 91%;
+  --primary: 140 58% 52%;
+  --primary-foreground: 34 20% 8%;
+  --secondary: 34 12% 17%;
+  --secondary-foreground: 38 42% 91%;
+  --muted: 34 12% 17%;
+  --muted-foreground: 37 20% 68%;
+  --accent: 33 64% 62%; /* warm copper-gold */
+  --accent-foreground: 34 20% 8%;
+  --border: 34 12% 22%;
+  --input: 34 12% 22%;
+  --ring: 33 70% 62%;
+
+  --tz-green-rgb: 76 200 110;
+  --tz-yellow-rgb: 232 190 96;
+  --tz-blue-rgb: 224 156 96;
+  --glow-rgb: 224 164 100;
+  --tz-green: #4cc86e;
+  --tz-yellow: #e8be60;
+  --tz-blue: #e09c60;
+
+  --name-green: #6bd88a;
+  --name-blue: #e8b57a;
+
+  --glass-bg: 44 38 31 / 0.55;
+  --glass-border: 245 228 200 / 0.14;
+  --glass-inset: 255 244 225 / 0.07;
+  --glass-shadow: 0 0 0 / 0.6;
+  --glass-strong-bg: 34 29 24 / 0.88;
+  --glass-strong-border: 245 228 200 / 0.16;
+
+  --hairline: 245 228 200 / 0.12;
+
+  --neu-bg: 38 34 29;
+  --neu-hi: 255 240 215 / 0.055;
+  --neu-lo: 0 0 0 / 0.55;
+
+  --bento-from: 40 35 29 / 1;
+  --bento-to: 36 32 27 / 1;
+  --bento-border: 245 228 200 / 0.10;
+  --bento-wash: 224 164 100 / 0.06;
+  --bento-inset: 255 244 225 / 0.05;
+  --bento-shadow: 0 0 0 / 0.55;
+
+  --chip-bg: 224 164 100 / 0.10;
+  --chip-border: 224 164 100 / 0.26;
+  --chip-fg: #f1d4ad;
+
+  --glow-shadow: 224 164 100 / 0.4;
+  --grid-line: 245 228 200 / 0.04;
+  --scroll-thumb: 224 164 100 / 0.35;
+  --selection: 224 164 100 / 0.3;
+
+  --aurora-1: 76 200 110 / 0.10;
+  --aurora-2: 224 164 100 / 0.12;
+  --aurora-3: 224 164 100 / 0.08;
+  --aurora-4: 232 190 96 / 0.06;
+
+  --shimmer-from: #e8b57a;
+  --shimmer-mid: #f6ecd9;
+  --logo-filter: brightness(1);
+}
+
 * {
   box-sizing: border-box;
 }
@@ -179,11 +272,11 @@ body,
   width: 100%;
   background: hsl(var(--background));
   color: hsl(var(--foreground));
-  font-family: 'Space Grotesk', Inter, system-ui, sans-serif;
+  font-family: 'Space Grotesk Variable', 'Space Grotesk', system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow: hidden;
-  transition: background-color 0.3s ease, color 0.3s ease;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 #root {
@@ -212,20 +305,20 @@ body,
 }
 
 @layer components {
-  /* Glassmorphism panels */
+  /* GLASS — only for surfaces that float over something (nav, modal, chips). */
   .glass {
     background: rgb(var(--glass-bg));
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(12px) saturate(1.15);
+    -webkit-backdrop-filter: blur(12px) saturate(1.15);
     border: 1px solid rgb(var(--glass-border));
     box-shadow: inset 0 1px 0 rgb(var(--glass-inset)),
-      0 20px 60px -20px rgb(var(--glass-shadow));
+      0 14px 40px -18px rgb(var(--glass-shadow));
   }
 
   .glass-strong {
     background: rgb(var(--glass-strong-bg));
-    backdrop-filter: blur(22px);
-    -webkit-backdrop-filter: blur(22px);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
     border: 1px solid rgb(var(--glass-strong-border));
   }
 
@@ -244,15 +337,65 @@ body,
     color: var(--chip-fg);
   }
 
-  /* Bento tile — the workhorse card for both worlds */
+  /* NEUMORPHISM — tactile things: buttons, chips, toggles, stat tiles.
+     Raised by default, pressed (inset) when active. A 1px border keeps the
+     edge readable for people who can't see the soft shadows. */
+  .neu {
+    background: rgb(var(--neu-bg));
+    border: 1px solid rgb(var(--hairline));
+    box-shadow: 6px 6px 14px rgb(var(--neu-lo)), -6px -6px 14px rgb(var(--neu-hi));
+  }
+  .neu-sm {
+    background: rgb(var(--neu-bg));
+    border: 1px solid rgb(var(--hairline));
+    box-shadow: 3px 3px 8px rgb(var(--neu-lo)), -3px -3px 8px rgb(var(--neu-hi));
+  }
+  .neu-inset,
+  .neu-sm[aria-pressed='true'],
+  .neu-sm[aria-current='true'] {
+    background: rgb(var(--neu-bg));
+    box-shadow: inset 3px 3px 7px rgb(var(--neu-lo)), inset -3px -3px 7px rgb(var(--neu-hi));
+  }
+
+  /* BUTTONS — hover lifts (+5% scale, deeper shadow, soft glow), press
+     squashes to .95, release springs past 1 and settles (see buttons.md). */
+  .btn-fx {
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease,
+      background-color 0.15s ease, color 0.15s ease;
+    will-change: transform;
+  }
+  .btn-fx:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 26px -8px rgb(var(--glow-shadow)), 0 0 0 1px rgb(var(--hairline));
+  }
+  .btn-fx:active {
+    transform: scale(0.95);
+    transition-duration: 0.08s;
+  }
+  .btn-fx:focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 3px;
+  }
+  .btn-fx .ripple {
+    position: absolute;
+    border-radius: 999px;
+    pointer-events: none;
+    background: rgb(255 255 255 / 0.35);
+    transform: scale(0);
+    animation: ripple 0.5s ease-out forwards;
+  }
+
+  /* BENTO — the workhorse card: a raised neumorphic slab with a faint warm wash.
+     No backdrop-filter here (dozens of them on one page is what makes scrolling
+     janky); glass is reserved for the few things that actually float. */
   .bento {
     @apply relative overflow-hidden rounded-3xl border p-5 sm:p-6;
     border-color: rgb(var(--bento-border));
     background: linear-gradient(160deg, rgb(var(--bento-from)), rgb(var(--bento-to)));
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
     box-shadow: inset 0 1px 0 rgb(var(--bento-inset)),
-      0 24px 60px -28px rgb(var(--bento-shadow));
+      8px 10px 26px -10px rgb(var(--neu-lo)), -6px -6px 18px -8px rgb(var(--neu-hi));
   }
   .bento::after {
     content: '';
@@ -260,6 +403,13 @@ body,
     inset: 0;
     pointer-events: none;
     background: radial-gradient(120% 80% at 0% 0%, rgb(var(--bento-wash)), transparent 55%);
+  }
+}
+
+@keyframes ripple {
+  to {
+    transform: scale(4);
+    opacity: 0;
   }
 }
 

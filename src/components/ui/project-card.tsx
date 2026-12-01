@@ -35,7 +35,7 @@ export function ProjectCard({ project: p }: { project: Project }) {
 
   return (
     <div
-      className="group relative flex h-full flex-col overflow-hidden rounded-3xl border bg-gradient-to-b from-muted/70 to-muted/20 transition duration-300 hover:-translate-y-1.5"
+      className="bento group relative flex h-full flex-col !p-0 transition duration-300 hover:-translate-y-1"
       style={{ borderColor: `${p.accent}33` }}
     >
       {/* preview */}
@@ -76,7 +76,7 @@ export function ProjectCard({ project: p }: { project: Project }) {
               decoding="async"
               width={1440}
               height={630}
-              className="h-full w-full object-cover object-top transition duration-[1.4s] ease-out group-hover:scale-[1.07]"
+              className="h-full w-full object-cover object-top transition duration-700 ease-out group-hover:scale-[1.05]"
             />
           </a>
         )}
