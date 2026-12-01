@@ -222,7 +222,7 @@ export default function ShowcaseSite() {
         <div className="flex shrink-0 items-center gap-2">
           <button
             onClick={goSimulator}
-            title="Simulator — an example of my ability to vibecode"
+            title="Simulator"
             className="btn-fx glass hidden items-center gap-1.5 rounded-full px-3 py-2 text-[12px] font-semibold text-foreground xl:flex"
           >
             <Globe2 size={13} /> Simulator
@@ -604,9 +604,6 @@ export default function ShowcaseSite() {
               <SiteButton onClick={goSimulator} variant="glass"><Globe2 size={16} /> Launch the simulator</SiteButton>
               <SiteButton onClick={enterGame} variant="glass"><Gamepad2 size={16} /> Play the game</SiteButton>
             </div>
-            <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
-              an example of my ability to vibecode
-            </p>
             <div className="mt-12 font-mono text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
               © {new Date().getFullYear()} {profile.fullName} · {profile.base}
             </div>

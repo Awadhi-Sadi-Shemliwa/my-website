@@ -13,7 +13,7 @@ import FlightScene from './FlightScene';
 import SplashScene from './SplashScene';
 
 /**
- * The vibecoded simulator: boot → 3D globe → landing at Julius Nyerere →
+ * The simulator: boot → 3D globe → landing at Julius Nyerere →
  * "Now entering the Awadhi Zone" → the drivable game at /game.
  */
 export default function SimulatorFlow() {

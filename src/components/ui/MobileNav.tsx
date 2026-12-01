@@ -107,9 +107,6 @@ export default function MobileNav({
             >
               <Download size={16} /> Download CV
             </a>
-            <p className="pt-2 text-center text-[10px] uppercase tracking-[0.25em] text-muted-foreground/70">
-              an example of my ability to vibecode
-            </p>
           </div>
         </motion.div>
       )}
