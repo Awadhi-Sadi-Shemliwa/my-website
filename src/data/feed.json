@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-01",
+  "updated": "2026-12-04",
   "domains": [
     "Finance",
     "Formula 1",
@@ -7,6 +7,22 @@
     "Aviation"
   ],
   "items": [
+    {
+      "id": "football/expected-goals",
+      "domain": "Football",
+      "repo": "FOOTBALL",
+      "title": "What Repeats? Expected goals",
+      "summary": "An expected-goals model built on 2015/16 Premier League shots and compared with StatsBomb xG.",
+      "result": "",
+      "date": "2026-12-03T22:53:27Z",
+      "poster": null,
+      "video": "https://awadhi-sadi-shemliwa.github.io/FOOTBALL/expected-goals/football-what-repeats_hq.mp4",
+      "filmPage": "https://awadhi-sadi-shemliwa.github.io/FOOTBALL/expected-goals/football-what-repeats_hq.html",
+      "walkthrough": "https://awadhi-sadi-shemliwa.github.io/FOOTBALL/expected-goals/football_expected_goals_animation.html",
+      "notebook": "https://github.com/Awadhi-Sadi-Shemliwa/FOOTBALL/blob/main/expected-goals/football_expected_goals_analysis.ipynb",
+      "code": "https://github.com/Awadhi-Sadi-Shemliwa/FOOTBALL/tree/main/expected-goals",
+      "post": ""
+    },
     {
       "id": "finance/cape-long-run-returns",
       "domain": "Finance",
@@ -101,22 +117,6 @@
       "walkthrough": "https://awadhi-sadi-shemliwa.github.io/FINANCE/credit-default/finance_credit_default_animation.html",
       "notebook": "https://github.com/Awadhi-Sadi-Shemliwa/FINANCE/blob/main/credit-default/finance_credit_default_analysis.ipynb",
       "code": "https://github.com/Awadhi-Sadi-Shemliwa/FINANCE/tree/main/credit-default",
-      "post": ""
-    },
-    {
-      "id": "football/expected-goals",
-      "domain": "Football",
-      "repo": "FOOTBALL",
-      "title": "What Repeats? Expected goals",
-      "summary": "An expected-goals model built on 2015/16 Premier League shots and compared with StatsBomb xG.",
-      "result": "The project reports a log loss of about 0.283 on the final 76 matches for its best in-house model, compared with about 0.273 for StatsBomb’s benchmark.",
-      "date": "2026-11-15T14:19:23Z",
-      "poster": null,
-      "video": "https://awadhi-sadi-shemliwa.github.io/FOOTBALL/expected-goals/football-what-repeats_hq.mp4",
-      "filmPage": "https://awadhi-sadi-shemliwa.github.io/FOOTBALL/expected-goals/football-what-repeats_hq.html",
-      "walkthrough": "https://awadhi-sadi-shemliwa.github.io/FOOTBALL/expected-goals/football_expected_goals_animation.html",
-      "notebook": "https://github.com/Awadhi-Sadi-Shemliwa/FOOTBALL/blob/main/expected-goals/football_expected_goals_analysis.ipynb",
-      "code": "https://github.com/Awadhi-Sadi-Shemliwa/FOOTBALL/tree/main/expected-goals",
       "post": ""
     },
     {
