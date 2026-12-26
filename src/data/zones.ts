@@ -21,7 +21,7 @@ export const zones: Zone[] = [
   { id: 'social', x: 4300, label: 'The Feed', sub: 'LinkedIn, X, Instagram & GitHub', emoji: '📸', color: '#00a3dd', height: 260 },
   { id: 'achievements', x: 5150, label: 'Hall of Fame', sub: 'Achievements', emoji: '🏆', color: '#fcd116', height: 300 },
   { id: 'certs', x: 6000, label: 'The Academy', sub: 'Education & certs', emoji: '🎓', color: '#00a3dd', height: 290 },
-  { id: 'pricing', x: 6850, label: 'Hire Desk', sub: 'Services & pricing', emoji: '💼', color: '#1eb53a', height: 270 },
+  { id: 'pricing', x: 6850, label: 'Hire Desk', sub: 'Services', emoji: '💼', color: '#1eb53a', height: 270 },
   { id: 'contact', x: 7700, label: 'Control Tower', sub: 'Get in touch', emoji: '📡', color: '#fcd116', height: 340 },
 ];
 

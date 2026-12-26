@@ -13,7 +13,7 @@ import {
   profile,
   projects,
   services,
-  CURRENCY,
+  // CURRENCY, // used by the hidden prices
   skills,
   capabilities,
   certifications,
@@ -192,17 +192,18 @@ const offerCatalog = () => ({
     '@type': 'Offer',
     name: s.tier,
     description: s.features.join(' · '),
-    ...(s.amount
-      ? {
-          priceSpecification: {
-            '@type': 'PriceSpecification',
-            price: String(s.amount),
-            priceCurrency: CURRENCY,
-            valueAddedTaxIncluded: false,
-            description: `${s.price} ${s.unit}`,
-          },
-        }
-      : {}),
+    // Prices hidden for now — uncomment with the CURRENCY import to restore.
+    // ...(s.amount
+    //   ? {
+    //       priceSpecification: {
+    //         '@type': 'PriceSpecification',
+    //         price: String(s.amount),
+    //         priceCurrency: CURRENCY,
+    //         valueAddedTaxIncluded: false,
+    //         description: `${s.price} ${s.unit}`,
+    //       },
+    //     }
+    //   : {}),
     itemOffered: { '@type': 'Service', name: s.tier, serviceType: s.tier },
   })),
 });

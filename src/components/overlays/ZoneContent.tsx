@@ -22,14 +22,14 @@ import {
   education,
   certifications,
   services,
-  serviceUnit,
+  // serviceUnit, // used by the hidden prices
   zonePassions,
   skills,
 } from '../../data/profile';
 import { XIcon } from '../ui/XIcon';
 import { sfx } from '../../lib/sound';
 import { Skills } from '@/components/ui/skills-showcase';
-import { PriceLadder, PriceSolo } from '@/components/ui/price-ladder';
+// import { PriceLadder, PriceSolo } from '@/components/ui/price-ladder'; // hidden prices
 
 const stagger = {
   hidden: {},
@@ -373,7 +373,9 @@ export default function ZoneContent({ zone, accent }: { zone: ZoneId; accent: st
                     <Star size={9} className="mr-0.5 inline" /> Popular
                   </span>
                 )}
-                <div className="text-[13px] font-medium text-white/70">{s.tier}</div>
+                <div className="mb-4 text-[15px] font-semibold text-white">{s.tier}</div>
+                {/* Prices hidden for now. To bring them back: uncomment this block
+                    and the serviceUnit and PriceLadder/PriceSolo imports at the top.
                 <div className="my-1">
                   {s.plans ? (
                     <PriceLadder plans={s.plans} tone="overlay" accent={accent} />
@@ -384,6 +386,7 @@ export default function ZoneContent({ zone, accent }: { zone: ZoneId; accent: st
                 <div className="mb-4 text-[11px] uppercase tracking-wide text-white/40">
                   {serviceUnit(s)}
                 </div>
+                */}
                 <ul className="space-y-2">
                   {s.features.map((f) => (
                     <li key={f} className="flex items-start gap-2 text-[12px] text-white/65">
