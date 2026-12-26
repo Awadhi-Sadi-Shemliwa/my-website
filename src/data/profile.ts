@@ -22,13 +22,6 @@ export const profile = {
     lng: 39.2083,
     airport: 'Julius Nyerere International Airport (DAR)',
   },
-  /** Where Awadhi works today. */
-  current: {
-    company: 'SubCode Software',
-    team: 'Binary Labs',
-    title: 'Frontend Developer',
-    focus: 'Part-time, remote — React and TypeScript front-ends on Python services.',
-  },
   /** The degree he is studying for. */
   studying: {
     degree: 'MSc Data Science with Placement',
@@ -203,40 +196,25 @@ export type Role = {
 
 export const experience: Role[] = [
   {
-    company: 'SubCode Software (Binary Labs)',
-    title: 'Frontend Developer',
-    period: 'May 2026 — present',
+    company: 'SubCode Africa · Remote',
+    title: 'Frontend Developer Intern',
+    period: 'May 2026 — Sep 2026',
     detail:
-      'Part-time, remote. Building product interfaces in Binary Labs, SubCode’s engineering arm: React and TypeScript front-ends on top of Python services, with a growing role in the data work behind them.',
-    current: true,
+      'Built product interfaces with React and TypeScript on top of Python services. Worked with a small team to deadlines, turning requests into working pages, and collaborated remotely across time zones.',
   },
   {
     company: 'PesaLens',
     title: 'Founder · Data & Full-Stack',
-    period: '2025 — present',
+    period: 'Nov 2025 — Sep 2026',
     detail:
       'Built a parsing pipeline for statements from five Tanzanian providers (CRDB, NMB, NBC, M-Pesa, Airtel), designed the cleaning and categorisation layer, and shipped the full product: pipeline, analysis layer, API and interface.',
   },
   {
-    company: 'Freelance · Dar es Salaam',
-    title: 'Data Scientist & Full-Stack Developer',
-    period: '2023 — present',
+    company: 'Softnet Tanzania · Internship',
+    title: 'Field Study (Computer Science)',
+    period: 'Jul 2023 — Sep 2023',
     detail:
-      'Websites and internal systems for Tanzanian companies and communities: SHEHITA, SHEDA GS, Python Tanzania, PyCon Tanzania, PyData Tanzania and Django Girls TZ.',
-  },
-  {
-    company: 'Actuarial & Risk Consulting',
-    title: 'Data Analysis Support',
-    period: 'Oct 2024 — Oct 2025',
-    detail:
-      'Processed and cleaned insurance datasets for actuarial and business risk assessments, and produced analytical reports that fed into risk evaluation decisions.',
-  },
-  {
-    company: 'Softnet Tanzania',
-    title: 'Software Developer',
-    period: '2023 — 2024',
-    detail:
-      'Built data-driven React front-end components integrated with APIs, and supported debugging and performance work.',
+      'Built data-driven React front-end components integrated with APIs, and supported debugging and performance optimisation work.',
   },
 ];
 
@@ -492,7 +470,7 @@ export const clients: Client[] = [
 export type Achievement = { title: string; detail: string; year: string };
 
 export const achievements: Achievement[] = [
-  { title: 'Started the MSc in Data Science', detail: "City St George's, University of London — placement-year route, finance and investment focus.", year: '2026' },
+  { title: 'Started the MSc in Data Science', detail: "City St George's, University of London, on the two-year route with a placement year.", year: '2026' },
   { title: 'Published 9 data-science projects', detail: 'Finance, Formula 1, football and aviation: notebooks, interactive walkthroughs and films on GitHub.', year: '2026' },
   { title: 'Certified Associate Data Scientist', detail: 'DataCamp certification — Python, data manipulation, exploratory analysis, statistics and machine learning.', year: '2025' },
   { title: 'Shipped PesaLens', detail: 'A full data pipeline and product — statements in, financial clarity out.', year: '2025' },
@@ -505,7 +483,7 @@ export const education = [
     school: "City St George's, University of London",
     degree: 'MSc Data Science with Placement',
     period: 'Sep 2026 — Oct 2028 (expected)',
-    note: 'Two-year programme including a placement year · final project in finance and investment',
+    note: 'Two-year programme including a professional placement year',
   },
   {
     school: 'University of Dar es Salaam',
@@ -562,7 +540,7 @@ export const passions: Passion[] = [
     id: 'finance',
     label: 'Finance & investment',
     emoji: '📈',
-    blurb: 'The main interest, and the focus of my MSc final project. PesaLens is where it started; the CAPE and credit-default projects are where it goes next.',
+    blurb: 'The main interest. PesaLens is where it started; the CAPE and credit-default projects are where it goes next.',
   },
   {
     id: 'f1',

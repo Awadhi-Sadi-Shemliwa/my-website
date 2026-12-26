@@ -448,7 +448,7 @@ export default function ZoneContent({ zone, accent }: { zone: ZoneId; accent: st
             ⬇ Download CV
           </a>
           <p className="font-mono text-[11px] uppercase tracking-[0.25em]" style={{ color: accent }}>
-            {profile.location.city} · {profile.location.country} 🇹🇿
+            {profile.base} · from {profile.location.country} 🇹🇿
           </p>
         </div>
       );

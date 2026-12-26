@@ -581,8 +581,8 @@ export default function ShowcaseSite() {
               Let’s talk about your <span style={{ color: 'var(--name-blue)' }}>placement</span> or your data.
             </h2>
             <p className="mx-auto mt-4 max-w-lg text-muted-foreground">
-              Looking for a 2027–28 data science or machine learning placement — and open to freelance
-              data and web work meanwhile. My inbox is open.
+              Looking for a 2027–28 data science or machine learning placement, and for part-time
+              data or web work in London before then. My inbox is open.
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-3">
               <SiteButton href={`mailto:${profile.contacts.email}`} variant="primary">

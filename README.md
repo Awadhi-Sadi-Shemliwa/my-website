@@ -1,6 +1,6 @@
 # Awadhi Zone — Interactive 3D Portfolio 🌍🚗
 
-An interactive, game-like portfolio for **Awadhi Sadi Shemliwa** — DataCamp-certified Associate Data Scientist and full-stack developer (React · Python · Django · FastAPI) from Dar es Salaam, Tanzania.
+An interactive, game-like portfolio for **Awadhi Sadi Shemliwa** — MSc Data Science student at City St George's, University of London, DataCamp-certified Associate Data Scientist and full-stack developer (React · Python · Django · FastAPI), from Tanzania.
 
 The site is split into three pages:
 

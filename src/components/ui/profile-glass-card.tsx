@@ -12,7 +12,7 @@ type SocialLink = { label: string; handle: string; href: string; icon: LucideIco
 const highlights: Highlight[] = [
   {
     title: 'Right now',
-    description: `${profile.current.title} at ${profile.current.company} (${profile.current.team}) — React front-ends against Python services, pulling steadily toward data science.`,
+    description: `${profile.studying.degree} at ${profile.studying.school}. ${profile.seeking}.`,
   },
   {
     title: 'Flagship — PesaLens',
@@ -90,7 +90,7 @@ export function ProfileGlassCard({ onCta }: { onCta?: () => void }) {
               {profile.fullName} — Associate Data Scientist & Full-Stack Developer
             </h2>
             <p className="max-w-xl text-base leading-relaxed text-foreground/70">
-              A DataCamp-certified Associate Data Scientist from Dar es Salaam who cleans messy
+              A DataCamp-certified Associate Data Scientist from Tanzania, now in London, who cleans messy
               real-world data, runs statistics and machine-learning workflows, and turns the
               results into visualisations people can act on. He is also the full-stack developer who builds the product on
               top of it: React and TypeScript on the front, Python with Django and FastAPI behind
@@ -151,7 +151,7 @@ export function ProfileGlassCard({ onCta }: { onCta?: () => void }) {
                 Assoc. Data Scientist · Full-Stack Dev
               </p>
               <p className="mt-4 max-w-sm text-sm leading-relaxed text-foreground/70">
-                Shipping products from Dar es Salaam — and reading the data that tells him whether
+                Shipping products, and reading the data that tells him whether
                 they worked.
               </p>
             </div>
@@ -181,8 +181,7 @@ export function ProfileGlassCard({ onCta }: { onCta?: () => void }) {
               </div>
 
               <div className="flex items-center justify-center gap-2 text-sm text-muted-foreground">
-                <MapPin size={15} className="text-tz-yellow" /> {profile.location.city},{' '}
-                {profile.location.country} 🇹🇿
+                <MapPin size={15} className="text-tz-yellow" /> {profile.base}
               </div>
             </div>
 

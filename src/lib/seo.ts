@@ -74,7 +74,7 @@ export const ROUTES: RouteSeo[] = [
     path: '/game',
     title: 'The Awadhi Zone — Drive-through 3D Portfolio | Awadhi Shemliwa',
     description:
-      'Drive through a game-like 3D city built with React Three Fiber and explore the projects, data work, skills and contact details of Awadhi Shemliwa, associate data scientist and full-stack developer in Tanzania.',
+      'Drive through a game-like 3D city built with React Three Fiber and explore the projects, data work, skills and contact details of Awadhi Shemliwa, associate data scientist and full-stack developer from Tanzania, now studying in London.',
     ogType: 'website',
     changefreq: 'monthly',
     priority: '0.7',
@@ -95,7 +95,7 @@ export function canonicalFor(path: string): string {
 
 const PERSON_ID = `${SITE_URL}/#person`;
 const WEBSITE_ID = `${SITE_URL}/#website`;
-const ORG_ID = `${SITE_URL}/#employer`;
+const SCHOOL_ID = `${SITE_URL}/#university`;
 
 const person = () => ({
   '@type': 'Person',
@@ -111,12 +111,12 @@ const person = () => ({
   nationality: { '@type': 'Country', name: profile.location.country },
   address: {
     '@type': 'PostalAddress',
-    addressLocality: profile.location.city,
-    addressRegion: profile.location.region,
-    addressCountry: 'TZ',
+    addressLocality: 'London',
+    addressCountry: 'GB',
   },
-  worksFor: { '@id': ORG_ID },
-  alumniOf: education.map((e) => ({
+  affiliation: { '@id': SCHOOL_ID },
+  // Degrees already finished — the current one is `affiliation` above.
+  alumniOf: education.filter((e) => e.school !== profile.studying.school).map((e) => ({
     '@type': 'EducationalOrganization',
     name: e.school,
   })),
@@ -143,13 +143,11 @@ const person = () => ({
   ],
 });
 
-/** Hoisted to its own graph node so `worksFor` resolves rather than nesting. */
-const employer = () => ({
-  '@type': 'Organization',
-  '@id': ORG_ID,
-  name: profile.current.company,
-  department: { '@type': 'Organization', name: profile.current.team },
-  employee: { '@id': PERSON_ID },
+/** Where he is studying — its own graph node so `affiliation` resolves. */
+const university = () => ({
+  '@type': 'CollegeOrUniversity',
+  '@id': SCHOOL_ID,
+  name: profile.studying.school,
 });
 
 const website = () => ({
@@ -238,7 +236,7 @@ const breadcrumbs = (route: RouteSeo) => ({
 /** The full @graph for a route — one script tag, cross-linked by @id. */
 export function jsonLdFor(path: string) {
   const route = routeFor(path);
-  const graph: Record<string, unknown>[] = [person(), employer(), website()];
+  const graph: Record<string, unknown>[] = [person(), university(), website()];
 
   if (route.path === '/') {
     graph.push(

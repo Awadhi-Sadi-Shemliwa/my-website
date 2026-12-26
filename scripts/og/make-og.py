@@ -109,7 +109,7 @@ def make_og() -> None:
     d = ImageDraw.Draw(img)
 
     mark = wordmark(560)
-    subtitle_f = font("segoeuib.ttf", 30)
+    subtitle_f = font("segoeuib.ttf", 25)
     location_f = font("segoeui.ttf", 24)
     domain_f = font("consola.ttf", 19)
 
@@ -136,17 +136,17 @@ def make_og() -> None:
     tracked_text(
         d,
         (W / 2, y),
-        "ASSOCIATE DATA SCIENTIST  ·  FULL-STACK DEVELOPER",
+        "MSC DATA SCIENCE  ·  ASSOCIATE DATA SCIENTIST  ·  FULL-STACK DEVELOPER",
         subtitle_f,
         (255, 255, 255, 244),
-        tracking=2.2,
+        tracking=1.6,
     )
     y += sub_h + gap_sub
 
     tracked_text(
         d,
         (W / 2, y),
-        "Dar es Salaam, Tanzania",
+        "London, United Kingdom",
         location_f,
         (255, 255, 255, 160),
         tracking=0.6,
